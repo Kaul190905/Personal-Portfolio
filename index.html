@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sakthi S - Full Stack Developer & UI/UX Specialist. Interactive portfolio showcasing web development, systems engineering, and creative computing.">
-    <meta name="keywords" content="Sakthi S, Full Stack Developer, UI/UX Designer, React, Node.js, Web Development, Portfolio">
+    <meta name="description" content="Sakthi S - Full Stack Developer & UI/UX Engineer. Ben 10 Omnitrix Experience Portfolio showcasing full stack engineering, Galvanic UI design, and creative computing.">
+    <meta name="keywords" content="Sakthi S, Full Stack Developer, Ben 10 Portfolio, Omnitrix, UI/UX Designer, React, Node.js">
     <meta name="author" content="Sakthi S">
-    <meta name="theme-color" content="#0b0f19">
+    <meta name="theme-color" content="#00ff66">
 
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Sakthi S | Full Stack Developer">
-    <meta property="og:description" content="Interactive portfolio showcasing full stack engineering, UI/UX design, and innovative digital solutions.">
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Sakthi S | Omnitrix Experience Portfolio">
+    <meta property="og:description" content="Level 20 Galvanic Full-Stack Developer portfolio featuring interactive Omnitrix Canvas VFX, audio synthesis, and Plumber mission dossiers.">
     <meta property="og:type" content="website">
 
-    <title>Sakthi S | Full Stack Developer & UI/UX Specialist</title>
+    <title>Sakthi S | Omnitrix OS v10.0 — Full Stack Developer</title>
 
     <!-- Google Fonts & Font Awesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     
     <!-- Custom Stylesheet -->
@@ -26,42 +26,85 @@
 </head>
 <body>
 
-    <!-- Page Loading Animation -->
+    <!-- Shared Vector Omnitrix SVG Symbols & Filters -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <radialGradient id="omni-bezel-grad" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#b4bbc2"/>
+                <stop offset="60%" stop-color="#6d747b"/>
+                <stop offset="100%" stop-color="#2a2e33"/>
+            </radialGradient>
+            <linearGradient id="omni-green-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c4ff6a"/>
+                <stop offset="50%" stop-color="#5dff2e"/>
+                <stop offset="100%" stop-color="#00aa33"/>
+            </linearGradient>
+            <filter id="omni-glow-filter" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+            <symbol id="omni-symbol" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="96" fill="#121416" stroke="#000000" stroke-width="4"/>
+                <circle cx="100" cy="100" r="88" fill="url(#omni-bezel-grad)" stroke="#1a1c1e" stroke-width="2"/>
+                <circle cx="100" cy="100" r="66" fill="#080c09" stroke="#5dff2e" stroke-width="2.5"/>
+                <!-- Classic Omnitrix Green Hourglass / Diamond -->
+                <path d="M40 38 H160 L110 100 L160 162 H40 L90 100 Z" fill="url(#omni-green-grad)" filter="url(#omni-glow-filter)"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Page Initializer Loader -->
     <div class="page-loader" id="pageLoader">
-        <div class="loader-spinner"></div>
-        <div class="loader-text">&lt; Sakthi.S / Initializing &gt;</div>
+        <div class="loader-dial">
+            <div class="loader-dial-ring"></div>
+            <div class="loader-dial-core">
+                <svg viewBox="0 0 200 200"><use href="#omni-symbol"/></svg>
+            </div>
+        </div>
+        <div class="loader-text">&lt; OMNITRIX OS // CALIBRATING SYSTEM &gt;</div>
     </div>
 
     <!-- Scroll Progress Indicator -->
     <div class="scroll-progress" id="scrollProgress"></div>
 
-    <!-- High-Performance Interactive Graphics Canvas (Particles & Filaments) -->
-    <canvas id="bgCanvas"></canvas>
+    <!-- Galvanic Energy & VFX Canvas Engine -->
+    <canvas id="vfx-canvas" aria-hidden="true"></canvas>
 
-    <!-- Navigation Header -->
+    <!-- Cinematic Vignette & Scanline HUD Overlays -->
+    <div class="cinematic-vignette" aria-hidden="true"></div>
+    <div class="scanline-overlay" aria-hidden="true"></div>
+
+    <!-- Green Transformation Flash Overlay -->
+    <div class="transformation-flash" id="transformation-flash" aria-hidden="true"></div>
+
+    <!-- HUD Navigation Header -->
     <header id="mainHeader">
         <a href="#home" class="logo">
-            <span class="logo-bracket">&lt;</span>Sakthi<span>.S</span><span class="logo-bracket">/&gt;</span>
+            <svg class="logo-dial-mini" viewBox="0 0 200 200"><use href="#omni-symbol"/></svg>
+            <span>Sakthi</span>.S <span class="logo-sub">// OMNI-OS</span>
         </a>
 
         <!-- Desktop Navigation Menu -->
         <nav class="desktop-nav">
             <a href="#home" class="active">Home</a>
-            <a href="#services">Services</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
+            <a href="#services">Powers</a>
+            <a href="#skills">Codon Stream</a>
+            <a href="#projects">Missions</a>
+            <a href="#experience">Service Logs</a>
+            <a href="#education">Academy</a>
+            <a href="#contact">Comm Link</a>
         </nav>
 
-        <!-- Header Actions: Theme Switcher & Resume CTA -->
+        <!-- Header Actions: Synthesized Audio Toggle & Resume DNA Dossier -->
         <div class="header-actions">
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
-                <i class="fas fa-moon"></i>
+            <button class="hud-control-btn" id="audioToggle" aria-label="Toggle Sound FX" title="Toggle Omnitrix Sound FX">
+                <i class="fas fa-volume-high"></i>
             </button>
-            <a href="resume.pdf" download="Sakthi_S_Resume.pdf" class="nav-resume-btn" title="Download CV">
-                <i class="fas fa-file-arrow-down"></i> Resume
+            <a href="resume.pdf" download="Sakthi_S_Resume.pdf" class="nav-resume-btn" title="Download Resume Dossier">
+                <i class="fas fa-database"></i> DNA Dossier
             </a>
             <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
                 <span></span>
@@ -73,160 +116,171 @@
 
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobileNav">
-        <a href="#home"><i class="fas fa-home"></i> Home</a>
-        <a href="#services"><i class="fas fa-layer-group"></i> Services</a>
-        <a href="#skills"><i class="fas fa-microchip"></i> Skills</a>
-        <a href="#projects"><i class="fas fa-laptop-code"></i> Projects</a>
-        <a href="#experience"><i class="fas fa-briefcase"></i> Experience</a>
-        <a href="#education"><i class="fas fa-graduation-cap"></i> Education</a>
-        <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
-        <a href="resume.pdf" download="Sakthi_S_Resume.pdf" style="color: var(--secondary); margin-top: 2rem;">
-            <i class="fas fa-file-arrow-down"></i> Download Resume
+        <a href="#home"><i class="fas fa-bolt"></i> Home</a>
+        <a href="#services"><i class="fas fa-cubes"></i> Alien Powers</a>
+        <a href="#skills"><i class="fas fa-dna"></i> Codon Stream</a>
+        <a href="#projects"><i class="fas fa-laptop-code"></i> Missions</a>
+        <a href="#experience"><i class="fas fa-id-badge"></i> Service Logs</a>
+        <a href="#education"><i class="fas fa-graduation-cap"></i> Academy</a>
+        <a href="#contact"><i class="fas fa-tower-broadcast"></i> Comm Link</a>
+        <a href="resume.pdf" download="Sakthi_S_Resume.pdf" style="color: var(--omni-green); margin-top: 2rem;">
+            <i class="fas fa-database"></i> Extract DNA Dossier
         </a>
     </div>
 
     <!-- MAIN PORTFOLIO CONTENT -->
     <main>
 
-        <!-- HERO SECTION -->
-        <section class="hero" id="home">
-            <div class="hero-grid">
-                <div class="hero-content reveal-on-scroll">
-                    <!-- Status Badge -->
-                    <div class="hero-status-pill">
-                        <span class="status-dot"></span>
-                        <span>Open to Opportunities & Collaborations</span>
-                    </div>
+        <!-- HERO SECTION: IMPACT EDITORIAL UI (MATCHING REFERENCE) -->
+        <section class="hero-impact-section" id="home">
+            <!-- Giant Background Typographic Element -->
+            <div class="hero-giant-bg" aria-hidden="true">PORTFOLIO</div>
 
-                    <h1>Hi, I'm <span class="gradient-text">Sakthi S</span></h1>
-
-                    <!-- Interactive Role Typing Component -->
-                    <div class="role-wrapper">
-                        <span>I am a </span>
-                        <span class="role-typing" id="typingRole">Full Stack Developer</span>
-                    </div>
-
-                    <p class="hero-description">
-                        Aspiring Full Stack Developer with an obsession for learning how digital systems work end-to-end—from intuitive, interactive user interfaces to scalable backend logic and database architectures. Passionate about solving real-world challenges, leading hackathon teams, and building high-performance web experiences.
+            <div class="hero-impact-grid">
+                <!-- LEFT COLUMN: Identity & Bio -->
+                <div class="hero-col-left reveal-on-scroll">
+                    <span class="hero-script-greeting">Hello, I'm</span>
+                    <h1 class="hero-headline-name">SAKTHI S</h1>
+                    <div class="hero-headline-role">FULL STACK DEVELOPER</div>
+                    <p class="hero-summary-text">
+                        Building intelligent software systems, full-stack web applications, and interactive UI/UX experiences—from real-time hackathon solutions to scalable database architectures.
                     </p>
-
-                    <!-- Call To Action Buttons -->
-                    <div class="hero-actions">
-                        <a href="#contact" class="btn btn-primary">
-                            <i class="fas fa-paper-plane"></i> Let's Connect
+                    
+                    <div class="hero-action-row">
+                        <a href="#projects" class="btn-view-work">
+                            View work <i class="fas fa-arrow-down-right"></i>
                         </a>
-                        <a href="resume.pdf" download="Sakthi_S_Resume.pdf" class="btn btn-outline">
-                            <i class="fas fa-file-arrow-down"></i> Download Resume / CV
-                        </a>
+                        <span class="hero-location-badge">
+                            <i class="fas fa-location-dot"></i> Based in Chennai, India
+                        </span>
                     </div>
 
-                    <!-- Social Presence Links -->
-                    <div class="hero-socials">
-                        <a href="https://www.linkedin.com/in/sakthi-s-37b8b4313" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn Profile">
+                    <!-- Plumber Social Signals -->
+                    <div class="hero-social-strip">
+                        <a href="https://www.linkedin.com/in/sakthi-s-37b8b4313" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="LinkedIn Profile">
                             <i class="fa-brands fa-linkedin-in"></i>
                         </a>
-                        <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub Profile">
+                        <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="GitHub Profile">
                             <i class="fa-brands fa-github"></i>
                         </a>
-                        <a href="mailto:kaul190905@gmail.com" class="social-btn" aria-label="Email Sakthi">
+                        <a href="mailto:kaul190905@gmail.com" class="social-pill-btn" aria-label="Email Sakthi">
                             <i class="fa-solid fa-envelope"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- Hero Visual Container with Floating Badges -->
-                <div class="hero-avatar-wrapper reveal-on-scroll">
-                    <div class="avatar-halo"></div>
-                    
-                    <div class="avatar-frame">
-                        <img src="Sakthi.S.jpg" alt="Sakthi S - Full Stack Developer">
+                <!-- CENTER COLUMN: Centered Portrait with Aura Glow & Floating Badges -->
+                <div class="hero-col-center reveal-on-scroll">
+                    <div class="hero-subject-aura"></div>
+                    <div class="hero-portrait-frame">
+                        <img src="Sakthi.S.jpg" alt="Sakthi S - Full Stack Developer" class="hero-portrait-img">
                     </div>
 
-                    <!-- Interactive Floating Tech Stack Indicators -->
-                    <div class="tech-badge-float badge-pos-1">
-                        <i class="fa-brands fa-react"></i>
-                        <span>React.js</span>
+                    <!-- Floating Micro-Pills matching reference image -->
+                    <div class="floating-agent-pill pill-pos-review">
+                        <span class="pill-emoji">🤖</span> Review
                     </div>
-                    <div class="tech-badge-float badge-pos-2">
-                        <i class="fa-brands fa-node-js"></i>
-                        <span>Node.js</span>
+                    <div class="floating-agent-pill pill-pos-scout">
+                        <span class="pill-emoji">🎯</span> Scout
                     </div>
-                    <div class="tech-badge-float badge-pos-3">
-                        <i class="fa-solid fa-gamepad"></i>
-                        <span>Godot Dev</span>
+                </div>
+
+                <!-- RIGHT COLUMN: 3 Sleek Impact Metric Cards -->
+                <div class="hero-col-right reveal-on-scroll">
+                    <!-- Metric Card 1: AURA Hackathon -->
+                    <div class="hero-metric-card card-tilt">
+                        <div class="metric-percentage">~60%</div>
+                        <div class="metric-headline">Manual evaluation effort reduced</div>
+                        <div class="metric-subdetail">AURA · Tech 4 Positive Future Hackathon</div>
+                    </div>
+
+                    <!-- Metric Card 2: SmartStack ImpactX -->
+                    <div class="hero-metric-card card-tilt">
+                        <div class="metric-percentage">~40%</div>
+                        <div class="metric-headline">Workflow efficiency & scaling gain</div>
+                        <div class="metric-subdetail">SmartStack ImpactX · Modular Platform</div>
+                    </div>
+
+                    <!-- Metric Card 3: Hospital Management System -->
+                    <div class="hero-metric-card card-tilt">
+                        <div class="metric-percentage">~25%</div>
+                        <div class="metric-headline">Average operational coordination gain</div>
+                        <div class="metric-subdetail">Hospital Management System · Java & MySQL</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Quick Engineering Highlights & Stats Counter -->
-            <div class="hero-stats reveal-on-scroll">
-                <div class="stat-item">
-                    <div class="stat-number" data-target="5" data-suffix="+">0</div>
-                    <div class="stat-label">Core Projects Built</div>
+            <!-- Floating Bottom HUD Dock (Matching Reference Image) -->
+            <div class="hero-bottom-hud-dock">
+                <button class="hud-dock-btn" id="dockAudioBtn" title="Toggle Omnitrix Sound FX">
+                    <i class="fas fa-volume-high"></i> <span>Audio: ON</span>
+                </button>
+                <div class="hud-dock-status">
+                    <span class="dock-radar-dot"></span> <span>Status: AVAILABLE</span>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="2" data-suffix="+">0</div>
-                    <div class="stat-label">Hackathons Led</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="10" data-suffix="+">0</div>
-                    <div class="stat-label">Technologies Mastered</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="100" data-suffix="%">0</div>
-                    <div class="stat-label">Commitment to Code</div>
-                </div>
+                <a href="#projects" class="hud-dock-btn">
+                    <i class="fas fa-compass"></i> <span>Explore</span>
+                </a>
             </div>
         </section>
 
-        <!-- SERVICES SECTION -->
+        <!-- SERVICES SECTION: OMNITRIX ALIEN MODALITIES -->
         <section class="services" id="services">
             <div class="heading-container reveal-on-scroll">
-                <span class="section-tag"><i class="fas fa-cubes"></i> Core Capabilities</span>
-                <h2 class="heading">Specialized <span class="gradient-text">Services</span></h2>
-                <p class="sub-heading">Delivering comprehensive digital solutions with strong attention to visual design, frontend agility, and backend resilience.</p>
+                <span class="section-tag"><i class="fas fa-bolt"></i> Alien Superpowers</span>
+                <h2 class="heading">Omnitrix <span class="omni-gradient-text">Modalities</span></h2>
+                <p class="sub-heading">Deploying high-order software capabilities engineered for performance, precision, and architectural scale.</p>
             </div>
 
             <div class="services-grid">
-                <!-- Service 1: Web Development -->
+                <!-- Modality 1: Full-Stack Web Architecture (Grey Matter) -->
                 <div class="card-tilt service-card reveal-on-scroll">
                     <div>
-                        <div class="service-icon-wrapper">
-                            <i class="fa-solid fa-code"></i>
+                        <div class="service-top-row">
+                            <div class="service-icon-box">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <span class="alien-archetype-tag">Grey Matter Protocol</span>
                         </div>
-                        <h3>Full-Stack Web Development</h3>
+                        <h3>Full-Stack Web Architecture</h3>
                         <p>Architecting responsive, high-performance web applications using modern JavaScript, React, Node.js, and clean semantic code for seamless cross-platform user experiences.</p>
                     </div>
                     <div class="service-tags">
                         <span class="tech-tag">React.js</span>
-                        <span class="tech-tag">JavaScript ES6+</span>
                         <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">JavaScript ES6+</span>
                         <span class="tech-tag">REST APIs</span>
                     </div>
                 </div>
 
-                <!-- Service 2: UI/UX Design -->
+                <!-- Modality 2: UI/UX & Interactive Design (Upgrade) -->
                 <div class="card-tilt service-card reveal-on-scroll">
                     <div>
-                        <div class="service-icon-wrapper">
-                            <i class="fa-solid fa-bezier-curve"></i>
+                        <div class="service-top-row">
+                            <div class="service-icon-box">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <span class="alien-archetype-tag">Upgrade Nanotech</span>
                         </div>
-                        <h3>UI/UX & Interactive Design</h3>
-                        <p>Designing modern user journeys, component-driven design systems, wireframes, and interactive prototypes in Figma, bridging the gap between aesthetics and engineering.</p>
+                        <h3>UI/UX & Galvanic Motion</h3>
+                        <p>Designing modern user journeys, component-driven design systems, wireframes, and interactive prototypes in Figma, merging Galvanic visual aesthetics with engineering rigor.</p>
                     </div>
                     <div class="service-tags">
                         <span class="tech-tag">Figma</span>
-                        <span class="tech-tag">Wireframing</span>
                         <span class="tech-tag">Interactive Motion</span>
                         <span class="tech-tag">Design Systems</span>
+                        <span class="tech-tag">Canvas VFX</span>
                     </div>
                 </div>
 
-                <!-- Service 3: Database & Backend -->
+                <!-- Modality 3: Database & Systems (Diamondhead) -->
                 <div class="card-tilt service-card reveal-on-scroll">
                     <div>
-                        <div class="service-icon-wrapper">
-                            <i class="fa-solid fa-database"></i>
+                        <div class="service-top-row">
+                            <div class="service-icon-box">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <span class="alien-archetype-tag">Diamondhead Core</span>
                         </div>
                         <h3>Database & Backend Systems</h3>
                         <p>Structuring relational and document databases with MySQL and MongoDB, designing optimized queries, secure data storage, and efficient server-side processing with Node.js and Python.</p>
@@ -235,214 +289,281 @@
                         <span class="tech-tag">MySQL</span>
                         <span class="tech-tag">MongoDB</span>
                         <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Data Architecture</span>
+                        <span class="tech-tag">Schema Design</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SKILLS SECTION -->
+        <!-- SKILLS SECTION: CODON STREAM DNA ARCHIVE -->
         <section class="skills" id="skills">
             <div class="heading-container reveal-on-scroll">
-                <span class="section-tag"><i class="fas fa-terminal"></i> Technical Stack</span>
-                <h2 class="heading">Skills & <span class="gradient-text">Proficiencies</span></h2>
-                <p class="sub-heading">Technologies and developer tools I leverage to engineer polished, scalable software applications.</p>
+                <span class="section-tag"><i class="fas fa-dna"></i> Galvanic Codon Stream</span>
+                <h2 class="heading">DNA <span class="omni-gradient-text">Proficiencies</span></h2>
+                <p class="sub-heading">Unlocked software codons and engineering technologies calibrated for maximum operational effectiveness.</p>
             </div>
 
             <div class="skills-grid">
-                <!-- Category 1: Frontend -->
+                <!-- Category 1: Frontend Codons -->
                 <div class="card-tilt skills-category-card reveal-on-scroll">
-                    <h3><i class="fa-brands fa-html5"></i> Frontend Stack</h3>
+                    <h3><i class="fa-brands fa-react"></i> Frontend Codons</h3>
                     <ul class="skills-list">
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-brands fa-react" style="color: #61DAFB;"></i> React.js</span>
-                            <span class="skill-level-tag">Modern SPA</span>
+                            <span class="skill-level-tag">MODERN SPA</span>
                         </li>
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-brands fa-js" style="color: #F7DF1E;"></i> JavaScript (ES6+)</span>
-                            <span class="skill-level-tag">Core Logic</span>
+                            <span class="skill-level-tag">CORE LOGIC</span>
                         </li>
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-brands fa-html5" style="color: #E34F26;"></i> HTML5 & CSS3</span>
-                            <span class="skill-level-tag">Semantic & Canvas</span>
+                            <span class="skill-level-tag">SEMANTIC & VFX</span>
                         </li>
                         <li class="skill-pill">
-                            <span class="skill-name"><i class="fa-solid fa-wand-magic-sparkles" style="color: #A855F7;"></i> Responsive UI / UX</span>
-                            <span class="skill-level-tag">Mobile First</span>
+                            <span class="skill-name"><i class="fa-solid fa-wand-magic-sparkles" style="color: #00ff66;"></i> Responsive UI/UX</span>
+                            <span class="skill-level-tag">MOBILE FIRST</span>
                         </li>
                     </ul>
                 </div>
 
-                <!-- Category 2: Backend -->
+                <!-- Category 2: Backend Nucleotides -->
                 <div class="card-tilt skills-category-card reveal-on-scroll">
-                    <h3><i class="fa-solid fa-server"></i> Backend Engineering</h3>
+                    <h3><i class="fa-solid fa-server"></i> Backend Nucleotides</h3>
                     <ul class="skills-list">
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-brands fa-node-js" style="color: #68A063;"></i> Node.js</span>
-                            <span class="skill-level-tag">Runtime & API</span>
+                            <span class="skill-level-tag">RUNTIME & API</span>
                         </li>
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-brands fa-python" style="color: #3776AB;"></i> Python</span>
-                            <span class="skill-level-tag">Scripting & Logic</span>
+                            <span class="skill-level-tag">SCRIPTING & DATA</span>
                         </li>
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-solid fa-c" style="color: #00599C;"></i> C Language</span>
-                            <span class="skill-level-tag">Data Structures</span>
+                            <span class="skill-level-tag">LOW-LEVEL MEM</span>
                         </li>
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-brands fa-java" style="color: #f89820;"></i> Java & JavaFX</span>
-                            <span class="skill-level-tag">OOP & Desktop</span>
+                            <span class="skill-level-tag">OOP & DESKTOP</span>
                         </li>
                     </ul>
                 </div>
 
-                <!-- Category 3: Database -->
+                <!-- Category 3: Database Genomes -->
                 <div class="card-tilt skills-category-card reveal-on-scroll">
-                    <h3><i class="fa-solid fa-database"></i> Database Management</h3>
+                    <h3><i class="fa-solid fa-database"></i> Database Genomes</h3>
                     <ul class="skills-list">
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-solid fa-table" style="color: #00758F;"></i> MySQL</span>
-                            <span class="skill-level-tag">Relational SQL</span>
+                            <span class="skill-level-tag">RELATIONAL SQL</span>
                         </li>
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-solid fa-leaf" style="color: #47A248;"></i> MongoDB</span>
-                            <span class="skill-level-tag">NoSQL Documents</span>
+                            <span class="skill-level-tag">NOSQL CLUSTERS</span>
                         </li>
                         <li class="skill-pill">
-                            <span class="skill-name"><i class="fa-solid fa-diagram-project" style="color: #06B6D4;"></i> Schema Design</span>
-                            <span class="skill-level-tag">Normalization</span>
+                            <span class="skill-name"><i class="fa-solid fa-diagram-project" style="color: #00ff66;"></i> Schema Design</span>
+                            <span class="skill-level-tag">NORMALIZATION</span>
                         </li>
                         <li class="skill-pill">
-                            <span class="skill-name"><i class="fa-solid fa-shield-halved" style="color: #8B5CF6;"></i> Data Integrity</span>
-                            <span class="skill-level-tag">Validation</span>
+                            <span class="skill-name"><i class="fa-solid fa-shield-halved" style="color: #5dff2e;"></i> Data Integrity</span>
+                            <span class="skill-level-tag">ACID SAFE</span>
                         </li>
                     </ul>
                 </div>
 
-                <!-- Category 4: Tools & Creative Platforms -->
+                <!-- Category 4: Plumber Ecosystem -->
                 <div class="card-tilt skills-category-card reveal-on-scroll">
-                    <h3><i class="fa-solid fa-toolbox"></i> Tools & Ecosystem</h3>
+                    <h3><i class="fa-solid fa-toolbox"></i> Plumber Ecosystem</h3>
                     <ul class="skills-list">
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-brands fa-figma" style="color: #F24E1E;"></i> Figma</span>
-                            <span class="skill-level-tag">UI/UX Prototype</span>
+                            <span class="skill-level-tag">HOLO-PROTOTYPE</span>
                         </li>
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-brands fa-git-alt" style="color: #F05032;"></i> Git & GitHub</span>
-                            <span class="skill-level-tag">Version Control</span>
+                            <span class="skill-level-tag">VERSION CONTROL</span>
                         </li>
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-solid fa-code" style="color: #007ACC;"></i> VS Code</span>
-                            <span class="skill-level-tag">Workflow & Debug</span>
+                            <span class="skill-level-tag">DEV WORKSPACE</span>
                         </li>
                         <li class="skill-pill">
                             <span class="skill-name"><i class="fa-solid fa-gamepad" style="color: #478CBF;"></i> Godot Engine</span>
-                            <span class="skill-level-tag">Game Mechanics</span>
+                            <span class="skill-level-tag">GAME MECHANICS</span>
                         </li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- PROJECTS SECTION -->
+        <!-- PROJECTS SECTION: OMNITRIX PROJECT SHOWCASE -->
         <section class="projects" id="projects">
             <div class="heading-container reveal-on-scroll">
-                <span class="section-tag"><i class="fas fa-folder-open"></i> Portfolio Showcase</span>
-                <h2 class="heading">Featured <span class="gradient-text">Projects</span></h2>
-                <p class="sub-heading">A curated selection of software systems, web applications, and interactive experiences I've engineered.</p>
+                <span class="section-tag"><i class="fas fa-folder-open"></i> Classified Dossiers</span>
+                <h2 class="heading">Omnitrix <span class="omni-gradient-text">Project Dial</span></h2>
+                <p class="sub-heading">Rotate the Omnitrix dial or scroll to cycle through active software deployments, mission specs, and technical architectures.</p>
             </div>
 
-            <!-- Project Category Filter Bar -->
-            <div class="project-filter-bar reveal-on-scroll">
-                <button class="filter-btn active" data-filter="all">All Projects</button>
-                <button class="filter-btn" data-filter="fullstack">Web & Full Stack</button>
-                <button class="filter-btn" data-filter="systems">Systems & Desktop</button>
-                <button class="filter-btn" data-filter="gamedev">Game & Creative</button>
+            <!-- Dial Control Bar -->
+            <div class="omni-showcase-controls reveal-on-scroll">
+                <button class="omni-nav-arrow" id="prevProjectBtn" aria-label="Previous Project" title="Previous Mission">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="omni-dial-pips" id="omniDialPips">
+                    <button class="omni-pip active" data-index="0">
+                        <span class="pip-num">01</span>
+                        <span class="pip-label">AURA</span>
+                    </button>
+                    <button class="omni-pip" data-index="1">
+                        <span class="pip-num">02</span>
+                        <span class="pip-label">SmartStack</span>
+                    </button>
+                    <button class="omni-pip" data-index="2">
+                        <span class="pip-num">03</span>
+                        <span class="pip-label">Online Test</span>
+                    </button>
+                    <button class="omni-pip" data-index="3">
+                        <span class="pip-num">04</span>
+                        <span class="pip-label">Ocean Game</span>
+                    </button>
+                    <button class="omni-pip" data-index="4">
+                        <span class="pip-num">05</span>
+                        <span class="pip-label">Hospital Mgmt</span>
+                    </button>
+                    <button class="omni-pip" data-index="5">
+                        <span class="pip-num">06</span>
+                        <span class="pip-label">Healthcare UI</span>
+                    </button>
+                    <button class="omni-pip" data-index="6">
+                        <span class="pip-num">07</span>
+                        <span class="pip-label">Freelance Job</span>
+                    </button>
+                    <button class="omni-pip" data-index="7">
+                        <span class="pip-num">08</span>
+                        <span class="pip-label">E-Commerce</span>
+                    </button>
+                </div>
+
+                <button class="omni-nav-arrow" id="nextProjectBtn" aria-label="Next Project" title="Next Mission">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
 
-            <div class="projects-grid">
-                <!-- Project 1: Hospital Management System -->
-                <div class="card-tilt project-card reveal-on-scroll" data-category="systems">
-                    <div>
-                        <div class="project-header">
-                            <span class="project-category-badge">Systems & Database</span>
-                            <i class="fa-solid fa-hospital-user project-type-icon"></i>
+            <!-- Omnitrix Project Showcase Main Viewport -->
+            <div class="omni-showcase-viewport reveal-on-scroll" id="omniShowcaseViewport">
+                <!-- LEFT COLUMN: THE OMNITRIX WATCH -->
+                <div class="omni-watch-stage">
+                    <div class="omni-watch-housing" id="omniWatchHousing">
+                        <!-- Outer Watch Bezel with Notches -->
+                        <div class="watch-bezel-outer">
+                            <div class="watch-prong prong-t"></div>
+                            <div class="watch-prong prong-b"></div>
+                            <div class="watch-prong prong-l"></div>
+                            <div class="watch-prong prong-r"></div>
+                            
+                            <!-- Glowing Green Bezel Indicators -->
+                            <div class="bezel-pip pip-tl"></div>
+                            <div class="bezel-pip pip-br"></div>
                         </div>
-                        <h3>Hospital Management System</h3>
-                        <p>A comprehensive desktop management software that handles patient records, doctor scheduling, and appointment workflows with seamless MySQL database persistence, built using Java and JavaFX.</p>
+
+                        <!-- Mid Dial with Rotating Ticks -->
+                        <div class="watch-dial-ring" id="watchDialRing">
+                            <div class="dial-notch notch-1"></div>
+                            <div class="dial-notch notch-2"></div>
+                            <div class="dial-notch notch-3"></div>
+                            <div class="dial-notch notch-4"></div>
+                        </div>
+
+                        <!-- Center Glass Core with Glowing Neon Green Diamond Faceplate -->
+                        <div class="watch-core-glass">
+                            <div class="watch-diamond-face" id="watchDiamondFace">
+                                <!-- Project Glyph Container (Rotated upright) -->
+                                <div class="watch-glyph-container" id="watchGlyphContainer">
+                                    <!-- Injected dynamically via script.js -->
+                                </div>
+                            </div>
+                            <div class="watch-glass-glare"></div>
+                        </div>
                     </div>
 
-                    <div>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">Java</span>
-                            <span class="tech-tag">JavaFX</span>
-                            <span class="tech-tag">MySQL</span>
-                            <span class="tech-tag">Desktop GUI</span>
+                    <!-- Watch Telemetry & Interactive Cue -->
+                    <div class="watch-telemetry">
+                        <div class="telemetry-pill">
+                            <span class="telemetry-radar"></span>
+                            <span id="telemetryStatus">DIAL LOCKED // MISSION 01 OF 08</span>
                         </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer" class="btn-card-action primary">
-                                <i class="fa-brands fa-github"></i> View Code
-                            </a>
-                            <a href="#contact" class="btn-card-action secondary">
-                                <i class="fas fa-circle-info"></i> Project Details
-                            </a>
+                        <div class="scroll-cue">
+                            <i class="fas fa-arrows-up-down"></i> SCROLL WHEEL OR CLICK DIAL TO TURN
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 2: Healthcare Management Interface -->
-                <div class="card-tilt project-card reveal-on-scroll" data-category="fullstack">
-                    <div>
-                        <div class="project-header">
-                            <span class="project-category-badge">Web Application</span>
-                            <i class="fa-solid fa-heart-pulse project-type-icon"></i>
+                <!-- RIGHT COLUMN: THE PROJECT DOSSIER PANEL -->
+                <div class="omni-dossier-stage" id="omniDossierStage">
+                    <div class="dossier-card" id="dossierCard">
+                        <!-- Dossier Header -->
+                        <div class="dossier-header">
+                            <div class="dossier-meta-badge" id="dossierMetaBadge">MISSION 01 // CAPGEMINI HACKATHON PROTOCOL</div>
+                            <div class="dossier-status-badge" id="dossierStatusBadge">
+                                <span class="badge-dot"></span> <span id="dossierStatusText">CAPGEMINI HACKATHON</span>
+                            </div>
                         </div>
-                        <h3>Healthcare Management System</h3>
-                        <p>A responsive, modern web interface engineered for clinical teams and patient dashboards. Features intuitive navigation, interactive metric widgets, and responsive layouts designed in Figma and coded with modern web standards.</p>
-                    </div>
 
-                    <div>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">HTML5</span>
-                            <span class="tech-tag">CSS3</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">UI/UX Design</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer" class="btn-card-action primary">
-                                <i class="fa-brands fa-github"></i> View Code
-                            </a>
-                            <a href="#contact" class="btn-card-action secondary">
-                                <i class="fas fa-arrow-up-right-from-square"></i> Live Preview
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                        <!-- Project Title -->
+                        <h3 class="dossier-title" id="dossierTitle">AURA — TECH 4 POSITIVE FUTURE</h3>
 
-                <!-- Project 3: Ocean Literacy Game -->
-                <div class="card-tilt project-card reveal-on-scroll" data-category="gamedev">
-                    <div>
-                        <div class="project-header">
-                            <span class="project-category-badge">Game Dev & Creative</span>
-                            <i class="fa-solid fa-water project-type-icon"></i>
+                        <!-- Role & Domain Specifications -->
+                        <div class="dossier-specs-grid">
+                            <div class="spec-cell">
+                                <span class="spec-label">ASSIGNED ROLE</span>
+                                <span class="spec-value" id="dossierRole">AI & Python Backend Architect</span>
+                            </div>
+                            <div class="spec-cell">
+                                <span class="spec-label">DOMAIN / FIELD</span>
+                                <span class="spec-value" id="dossierDomain">Environmental & Social Sustainability AI</span>
+                            </div>
+                            <div class="spec-cell">
+                                <span class="spec-label">CORE ARCHITECTURE</span>
+                                <span class="spec-value" id="dossierArch">Python, AI/ML Analytics & Asynchronous Engine</span>
+                            </div>
                         </div>
-                        <h3>Ocean Literacy Game</h3>
-                        <p>An interactive, educational video game developed in Godot Engine that immerses players in marine ecosystems, teaching ocean literacy, ecological awareness, and environmental conservation through gameplay mechanics.</p>
-                    </div>
 
-                    <div>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">Godot Engine</span>
-                            <span class="tech-tag">GDScript</span>
-                            <span class="tech-tag">Game Design</span>
-                            <span class="tech-tag">Physics</span>
+                        <!-- Description -->
+                        <p class="dossier-description" id="dossierDesc">
+                            An intelligent sustainability platform engineered for Capgemini's Tech 4 Positive Future Hackathon. Harnesses Python-based analytics and data models to drive measurable positive social and environmental impact.
+                        </p>
+
+                        <!-- Engineering Performance Matrix -->
+                        <div class="dossier-matrix">
+                            <h4 class="matrix-heading"><i class="fas fa-chart-simple"></i> Engineering Performance Matrix</h4>
+                            <div class="matrix-bars-grid" id="dossierMatrix">
+                                <!-- Populated dynamically -->
+                            </div>
                         </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer" class="btn-card-action primary">
-                                <i class="fa-brands fa-github"></i> View Code
+
+                        <!-- Key Mission Deliverables -->
+                        <div class="dossier-highlights">
+                            <h4 class="highlights-heading"><i class="fas fa-microchip"></i> Key Mission Deliverables</h4>
+                            <ul class="highlights-list" id="dossierHighlights">
+                                <!-- Populated dynamically -->
+                            </ul>
+                        </div>
+
+                        <!-- Tech Stack Tags -->
+                        <div class="dossier-tech-stack" id="dossierTechStack">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="dossier-actions">
+                            <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer" class="btn btn-primary dossier-btn" id="dossierCodeBtn">
+                                <i class="fa-brands fa-github"></i> Access Source Code
                             </a>
-                            <a href="#contact" class="btn-card-action secondary">
-                                <i class="fas fa-play"></i> Game Demo
+                            <a href="#contact" class="btn btn-outline dossier-btn" id="dossierDemoBtn">
+                                <i class="fas fa-arrow-up-right-from-square"></i> Project Details & Demo
                             </a>
                         </div>
                     </div>
@@ -450,18 +571,18 @@
             </div>
         </section>
 
-        <!-- EXPERIENCE SECTION -->
+        <!-- EXPERIENCE SECTION: PLUMBER SERVICE LOGS -->
         <section class="experience" id="experience">
             <div class="heading-container reveal-on-scroll">
-                <span class="section-tag"><i class="fas fa-briefcase"></i> Track Record</span>
-                <h2 class="heading">Experience & <span class="gradient-text">Leadership</span></h2>
-                <p class="sub-heading">Professional internships and collaborative engineering sprints that sharpen my problem-solving ability.</p>
+                <span class="section-tag"><i class="fas fa-id-badge"></i> Plumber Commendations</span>
+                <h2 class="heading">Service <span class="omni-gradient-text">Logs</span></h2>
+                <p class="sub-heading">Operational field assignments and high-pressure engineering sprints sharpening collaborative execution.</p>
             </div>
 
             <div class="timeline-wrapper">
                 <div class="timeline-line"></div>
 
-                <!-- Experience Item 1 -->
+                <!-- Log Item 1 -->
                 <div class="timeline-item reveal-on-scroll">
                     <div class="timeline-marker"></div>
                     <div class="timeline-content">
@@ -478,12 +599,12 @@
                     </div>
                 </div>
 
-                <!-- Experience Item 2 -->
+                <!-- Log Item 2 -->
                 <div class="timeline-item reveal-on-scroll">
                     <div class="timeline-marker"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
-                            <h3 class="timeline-title">Team Lead & Full-Stack Architect</h3>
+                            <h3 class="timeline-title">Strike Team Lead & Full-Stack Architect</h3>
                             <span class="timeline-badge">College Hackathon</span>
                         </div>
                         <div class="timeline-subtitle">
@@ -495,7 +616,7 @@
                     </div>
                 </div>
 
-                <!-- Experience Item 3 -->
+                <!-- Log Item 3 -->
                 <div class="timeline-item reveal-on-scroll">
                     <div class="timeline-marker"></div>
                     <div class="timeline-content">
@@ -514,11 +635,11 @@
             </div>
         </section>
 
-        <!-- EDUCATION SECTION -->
+        <!-- EDUCATION SECTION: GALVAN ACADEMY RECORDS -->
         <section class="education" id="education">
             <div class="heading-container reveal-on-scroll">
-                <span class="section-tag"><i class="fas fa-graduation-cap"></i> Academic Background</span>
-                <h2 class="heading">Educational <span class="gradient-text">Journey</span></h2>
+                <span class="section-tag"><i class="fas fa-graduation-cap"></i> Galvan Academy</span>
+                <h2 class="heading">Academy <span class="omni-gradient-text">Records</span></h2>
                 <p class="sub-heading">Academic foundation cultivating technical discipline, algorithmic thinking, and computer science principles.</p>
             </div>
 
@@ -561,23 +682,23 @@
             </div>
         </section>
 
-        <!-- CONTACT SECTION -->
+        <!-- CONTACT SECTION: SUB-SPACE HOLOGRAPHIC COMM LINK -->
         <section class="contact" id="contact">
             <div class="heading-container reveal-on-scroll">
-                <span class="section-tag"><i class="fas fa-paper-plane"></i> Get In Touch</span>
-                <h2 class="heading">Let's Build Something <span class="gradient-text">Impactful</span></h2>
-                <p class="sub-heading">Whether you have an opportunity, an ambitious project, or simply want to chat tech—my inbox is always open.</p>
+                <span class="section-tag"><i class="fas fa-tower-broadcast"></i> Comm Terminal</span>
+                <h2 class="heading">Establish <span class="omni-gradient-text">Comm Link</span></h2>
+                <p class="sub-heading">Whether you have an opportunity, an ambitious engineering mission, or want to connect—transmit your signal below.</p>
             </div>
 
             <div class="contact-container reveal-on-scroll">
-                <!-- Contact Details Cards -->
+                <!-- Plumber Contact Info -->
                 <div class="contact-info-panel">
                     <a href="mailto:kaul190905@gmail.com" class="contact-card-item">
                         <div class="icon-box">
                             <i class="fa-solid fa-envelope"></i>
                         </div>
                         <div class="info-text">
-                            <h4>Email Direct</h4>
+                            <h4>Direct Sub-Space Frequency</h4>
                             <p>kaul190905@gmail.com</p>
                         </div>
                     </a>
@@ -587,7 +708,7 @@
                             <i class="fa-brands fa-linkedin-in"></i>
                         </div>
                         <div class="info-text">
-                            <h4>LinkedIn Connection</h4>
+                            <h4>LinkedIn Network Node</h4>
                             <p>sakthi-s-37b8b4313</p>
                         </div>
                     </a>
@@ -607,48 +728,48 @@
                             <i class="fa-solid fa-location-dot"></i>
                         </div>
                         <div class="info-text">
-                            <h4>Location</h4>
-                            <p>Chennai, Tamil Nadu, India</p>
+                            <h4>Base Coordinates</h4>
+                            <p>Chennai, Tamil Nadu, Earth (Sector 2814)</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Interactive Contact Form -->
+                <!-- Interactive Holographic Comm Form -->
                 <div class="contact-form-panel">
                     <form id="contactForm">
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="userName" class="form-label">Your Name</label>
+                                <label for="userName" class="form-label">Cadet / Agent Name</label>
                                 <div class="form-input-wrapper">
-                                    <i class="fas fa-user"></i>
-                                    <input type="text" id="userName" name="name" class="form-control" placeholder="John Doe" required>
+                                    <i class="fas fa-user-astronaut"></i>
+                                    <input type="text" id="userName" name="name" class="form-control" placeholder="Agent Tennyson" required>
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label for="userEmail" class="form-label">Your Email</label>
+                                <label for="userEmail" class="form-label">Return Comm Address</label>
                                 <div class="form-input-wrapper">
-                                    <i class="fas fa-envelope"></i>
-                                    <input type="email" id="userEmail" name="email" class="form-control" placeholder="john@example.com" required>
+                                    <i class="fas fa-at"></i>
+                                    <input type="email" id="userEmail" name="email" class="form-control" placeholder="agent@plumbers.org" required>
                                 </div>
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label for="userSubject" class="form-label">Subject</label>
+                            <label for="userSubject" class="form-label">Mission Subject</label>
                             <div class="form-input-wrapper">
                                 <i class="fas fa-tag"></i>
-                                <input type="text" id="userSubject" name="subject" class="form-control" placeholder="Project Discussion / Opportunity" required>
+                                <input type="text" id="userSubject" name="subject" class="form-control" placeholder="Project Collaboration / Opportunity" required>
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label for="userMessage" class="form-label">Message</label>
-                            <textarea id="userMessage" name="message" class="form-control" rows="5" placeholder="Tell me about your project or inquiry..." required></textarea>
+                            <label for="userMessage" class="form-label">Transmission Content</label>
+                            <textarea id="userMessage" name="message" class="form-control" rows="5" placeholder="Transmit mission parameters or inquiry..." required></textarea>
                         </div>
 
                         <button type="submit" class="btn btn-primary submit-btn">
-                            <i class="fas fa-paper-plane"></i> Send Message
+                            <i class="fas fa-tower-broadcast"></i> Transmit Comm Signal
                         </button>
 
                         <div class="form-feedback" id="formFeedback"></div>
@@ -662,7 +783,7 @@
     <!-- FOOTER -->
     <footer>
         <div class="footer-text">
-            © 2026 <span>Sakthi S</span> • Full Stack Developer. Engineered with Interactive Canvas & Modern CSS.
+            © 2026 <span>Sakthi S</span> • Omnitrix OS v10.0 • Engineered with Galvanic Canvas & Web Audio API.
         </div>
         <div class="footer-socials">
             <a href="https://www.linkedin.com/in/sakthi-s-37b8b4313" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
@@ -677,15 +798,15 @@
         </div>
     </footer>
 
-    <!-- Back to Top Floating Button with Circular SVG Progress -->
+    <!-- Back to Top Circular SVG Omnitrix Button -->
     <button class="back-to-top" id="backToTop" aria-label="Back to Top" title="Back to Top">
-        <svg class="progress-ring" width="50" height="50">
-            <circle class="progress-ring-circle" stroke="var(--secondary)" stroke-width="3" fill="transparent" r="20" cx="25" cy="25"/>
+        <svg class="progress-ring" width="52" height="52">
+            <circle class="progress-ring-circle" stroke="var(--omni-green)" stroke-width="3" fill="transparent" r="20" cx="26" cy="26"/>
         </svg>
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <!-- Application Script -->
+    <!-- Omnitrix Experience Script -->
     <script src="script.js"></script>
 
 </body>
