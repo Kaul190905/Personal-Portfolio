@@ -1175,6 +1175,7 @@ section {
   box-shadow: var(--glow-omni);
 }
 
+.service-badge,
 .alien-archetype-tag {
   font-family: var(--font-display);
   font-size: 1.15rem;

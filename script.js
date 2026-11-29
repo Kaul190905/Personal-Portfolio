@@ -1,16 +1,15 @@
 /**
- * Sakthi S - Ben 10 Omnitrix Experience & Developer Portfolio Engine
- * Inspired by: kushalnaidu246/ben10-portfolio-site
+ * Sakthi S - Full Stack Developer Portfolio Engine
  * 
  * Features:
- * - High-Performance Galvanic Canvas VFX (Energy Codons, Circuit Filaments & Shockwaves)
- * - Pure Web Audio API Omnitrix Synthesizer (Mechanical Dial Clicks & Activation Hums)
- * - Transformation Flash Trigger
+ * - High-Performance Canvas Energy VFX (Particles, Circuit Filaments & Interactive Waves)
+ * - Pure Web Audio API Synthesizer (Mechanical Dial Clicks & Activation Hums)
+ * - Transformation Energy Flash Trigger
  * - Real-time 3D Card Tilt with Holographic Spotlight Glare
- * - Dynamic Omnitrix Role Typing
- * - Interactive Plumber Mission Filtering
+ * - Dynamic Role Typing
+ * - Interactive Watch Dial Project Showcase
  * - Smooth HUD Navigation & Mobile Drawer
- * - Circular SVG Omnitrix Back-to-Top Progress
+ * - Circular SVG Back-to-Top Progress Indicator
  */
 
 // ============================================================================
@@ -365,7 +364,7 @@ class OmnitrixPortfolio {
         if (icon) {
           icon.className = this.audio.enabled ? 'fas fa-volume-high' : 'fas fa-volume-xmark';
         }
-        audioBtn.title = this.audio.enabled ? 'Mute Omnitrix Sound FX' : 'Enable Omnitrix Sound FX';
+        audioBtn.title = this.audio.enabled ? 'Mute Sound FX' : 'Enable Sound FX';
       }
       if (dockAudioBtn) {
         const span = dockAudioBtn.querySelector('span');
@@ -426,10 +425,10 @@ class OmnitrixPortfolio {
 
     const roles = [
       'Full Stack Developer',
-      'Galvanic UI/UX (Upgrade) Engineer',
-      'Grey Matter Problem Solver',
-      'Plumber Hackathon Strike Lead',
-      'Game Dev & Simulation Creator'
+      'UI/UX Design Specialist',
+      'Creative Web Developer',
+      'Backend & Database Architect',
+      'Interactive Frontend Engineer'
     ];
 
     let roleIndex = 0;
@@ -501,7 +500,7 @@ class OmnitrixPortfolio {
       {
         id: 'aura-hackathon',
         number: '01',
-        meta: 'MISSION 01 // CAPGEMINI HACKATHON PROTOCOL',
+        meta: 'PROJECT 01 // CAPGEMINI HACKATHON',
         title: 'AURA — TECH 4 POSITIVE FUTURE',
         role: 'AI & Python Backend Architect',
         domain: 'Environmental & Social Sustainability AI',
@@ -534,7 +533,7 @@ class OmnitrixPortfolio {
       {
         id: 'smartstack-impactx',
         number: '02',
-        meta: 'MISSION 02 // FULL-STACK ARCHITECTURE',
+        meta: 'PROJECT 02 // FULL-STACK ARCHITECTURE',
         title: 'SMARTSTACK IMPACTX',
         role: 'Lead System Architect & Core Dev',
         domain: 'Developer Tooling & Cloud Stack',
@@ -568,7 +567,7 @@ class OmnitrixPortfolio {
       {
         id: 'online-test-portal',
         number: '03',
-        meta: 'MISSION 03 // EVALUATION ENGINE',
+        meta: 'PROJECT 03 // EVALUATION ENGINE',
         title: 'ONLINE ASSESSMENT & TESTING PORTAL',
         role: 'Frontend & Evaluation Engine Developer',
         domain: 'EdTech & Automated Evaluation',
@@ -603,7 +602,7 @@ class OmnitrixPortfolio {
       {
         id: 'ocean-game',
         number: '04',
-        meta: 'MISSION 04 // RIPJAWS MARINE PROTOCOL',
+        meta: 'PROJECT 04 // 2D SIMULATION & GAME',
         title: 'OCEAN LITERACY GAME',
         role: 'Game Designer & GDScript Engineer',
         domain: 'Marine Ecology Education',
@@ -636,7 +635,7 @@ class OmnitrixPortfolio {
       {
         id: 'hospital-mgmt',
         number: '05',
-        meta: 'MISSION 05 // SYSTEMS & RELATIONAL DB',
+        meta: 'PROJECT 05 // DATABASE APPLICATION',
         title: 'HOSPITAL MANAGEMENT SYSTEM',
         role: 'Lead Full-Stack & DB Architect',
         domain: 'Healthcare Infrastructure',
@@ -669,7 +668,7 @@ class OmnitrixPortfolio {
       {
         id: 'healthcare-portal',
         number: '06',
-        meta: 'MISSION 06 // GALVANIC WEB PORTAL',
+        meta: 'PROJECT 06 // HEALTHCARE PLATFORM',
         title: 'HEALTHCARE MANAGEMENT INTERFACE',
         role: 'Frontend & UI/UX Developer',
         domain: 'Clinical Team Engagement',
@@ -702,7 +701,7 @@ class OmnitrixPortfolio {
       {
         id: 'freelance-platform',
         number: '07',
-        meta: 'MISSION 07 // GIG ECONOMY PLATFORM',
+        meta: 'PROJECT 07 // FREELANCE PLATFORM',
         title: 'FREELANCE JOB PLATFORM',
         role: 'Backend & Core Systems Engineer',
         domain: 'Gig Economy & Talent Matching',
@@ -736,7 +735,7 @@ class OmnitrixPortfolio {
       {
         id: 'ecommerce-app',
         number: '08',
-        meta: 'MISSION 08 // DIGITAL STOREFRONT',
+        meta: 'PROJECT 08 // E-COMMERCE PLATFORM',
         title: 'E-COMMERCE WEB PLATFORM',
         role: 'Full-Stack Web Engineer',
         domain: 'Online Retail & Checkout Systems',
@@ -824,7 +823,7 @@ class OmnitrixPortfolio {
 
       // Update Telemetry
       if (telemetryStatus) {
-        telemetryStatus.textContent = `DIAL LOCKED // MISSION ${p.number} OF 0${projects.length}`;
+        telemetryStatus.textContent = `PROJECT ${p.number} OF 0${projects.length}`;
       }
 
       // Update Pips
@@ -1127,14 +1126,14 @@ class OmnitrixPortfolio {
       this.triggerFlash();
 
       btn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> TRANSMITTING COMM SIGNAL...';
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> SENDING MESSAGE...';
 
       setTimeout(() => {
-        btn.innerHTML = '<i class="fas fa-check-circle"></i> TRANSMISSION CONFIRMED!';
+        btn.innerHTML = '<i class="fas fa-check-circle"></i> MESSAGE SENT!';
         btn.classList.add('btn-success');
 
         if (feedback) {
-          feedback.textContent = "SIGNAL RECEIVED // PLUMBER COMM LINK ESTABLISHED WITH SAKTHI S";
+          feedback.textContent = "Thank you! Your message has been sent successfully. I will get back to you soon.";
           feedback.className = 'form-feedback success';
         }
 
@@ -1162,7 +1161,7 @@ class OmnitrixPortfolio {
           const res = await fetch('resume.pdf', { method: 'HEAD' });
           if (!res.ok) {
             e.preventDefault();
-            alert("OMNITRIX NOTICE: Place 'resume.pdf' in the portfolio root directory to enable direct download. Redirecting to Comm Link!");
+            alert("Notice: Please place 'resume.pdf' in the portfolio directory to enable direct download. Redirecting to Contact section!");
             const contact = document.getElementById('contact');
             if (contact) contact.scrollIntoView({ behavior: 'smooth' });
           }
