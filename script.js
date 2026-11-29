@@ -122,16 +122,22 @@ class OmnitrixAudioEngine {
 }
 
 // ============================================================================
-// GALVANIC CANVAS VFX ENGINE (Interactive Energy Sparks & Shockwaves)
+// MATRIX DIGITAL RAIN BACKGROUND ENGINE
 // ============================================================================
-class GalvanicParticleEngine {
+class MatrixRainEngine {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas ? canvas.getContext('2d') : null;
-    this.particles = [];
-    this.shockwaves = [];
-    this.mouse = { x: null, y: null, radius: 180 };
-    this.colors = ['#00ff66', '#39ff14', '#5dff2e', '#00e5a3', '#a4ffd0'];
+    this.fontSize = 15;
+    this.columns = 0;
+    this.drops = [];
+    this.speeds = [];
+    this.streamLengths = [];
+    this.characters = 'ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ<>/{}[];:+=*~#$';
+    this.mouse = { x: null, y: null, radius: 140 };
+    this.ripples = [];
+    this.lastTime = 0;
+    this.interval = 1000 / 34; // Smooth cinematic 34 FPS Matrix terminal refresh
 
     if (this.canvas && this.ctx) {
       this.init();
@@ -153,154 +159,131 @@ class GalvanicParticleEngine {
     });
 
     window.addEventListener('click', (e) => {
-      this.addShockwave(e.clientX, e.clientY);
+      this.addRipple(e.clientX, e.clientY);
     });
 
-    this.createParticles();
-    this.animate();
+    // Fill initial canvas with deep background
+    this.ctx.fillStyle = '#050805';
+    this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+    this.animate(0);
   }
 
   resize() {
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
-  }
+    this.columns = Math.floor(this.canvas.width / this.fontSize);
+    this.drops = [];
+    this.speeds = [];
+    this.streamLengths = [];
 
-  createParticles() {
-    this.particles = [];
-    const count = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 14000), 85);
-
-    for (let i = 0; i < count; i++) {
-      this.particles.push({
-        x: Math.random() * this.canvas.width,
-        y: Math.random() * this.canvas.height,
-        vx: (Math.random() - 0.5) * 1.1,
-        vy: (Math.random() - 0.5) * 1.1,
-        size: Math.random() * 2.2 + 1,
-        baseColor: this.colors[Math.floor(Math.random() * this.colors.length)],
-        alpha: Math.random() * 0.7 + 0.3
-      });
+    for (let i = 0; i < this.columns; i++) {
+      // Stagger drops across and above screen so rainfall flows naturally
+      this.drops[i] = Math.floor(Math.random() * -55);
+      this.speeds[i] = Math.random() * 0.55 + 0.65;
+      this.streamLengths[i] = Math.floor(Math.random() * 18 + 10);
     }
   }
 
-  addShockwave(cx, cy) {
-    if (this.shockwaves.length > 6) return;
-    this.shockwaves.push({
+  addRipple(cx, cy) {
+    if (this.ripples.length > 5) return;
+    this.ripples.push({
       x: cx,
       y: cy,
-      radius: 5,
-      maxRadius: Math.max(window.innerWidth, window.innerHeight) * 0.4,
-      alpha: 0.85,
-      speed: 12
-    });
-
-    // Push nearby particles outward
-    const force = 9;
-    this.particles.forEach(p => {
-      const dx = p.x - cx;
-      const dy = p.y - cy;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 260 && dist > 0) {
-        const angle = Math.atan2(dy, dx);
-        p.vx += Math.cos(angle) * (force * (1 - dist / 260));
-        p.vy += Math.sin(angle) * (force * (1 - dist / 260));
-      }
+      radius: 8,
+      maxRadius: Math.max(this.canvas.width, this.canvas.height) * 0.45,
+      speed: 13,
+      alpha: 1.0
     });
   }
 
-  animate() {
-    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+  getRandomChar() {
+    return this.characters.charAt(Math.floor(Math.random() * this.characters.length));
+  }
 
-    const connectDist = 120;
-    const mouseConnectDist = 180;
+  animate(time) {
+    requestAnimationFrame((t) => this.animate(t));
 
-    // Draw Shockwaves
-    for (let s = this.shockwaves.length - 1; s >= 0; s--) {
-      const sw = this.shockwaves[s];
-      sw.radius += sw.speed;
-      sw.alpha *= 0.94;
+    // Throttle frame rate for iconic Matrix phosphor-decay speed
+    if (time - this.lastTime < this.interval) return;
+    this.lastTime = time;
 
-      this.ctx.beginPath();
-      this.ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-      this.ctx.strokeStyle = `rgba(0, 255, 102, ${sw.alpha})`;
-      this.ctx.lineWidth = 2.5;
-      this.ctx.stroke();
+    // Fading dark veil creates luminous trailing phosphorescence
+    this.ctx.fillStyle = 'rgba(5, 8, 5, 0.082)';
+    this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
-      if (sw.alpha < 0.03 || sw.radius > sw.maxRadius) {
-        this.shockwaves.splice(s, 1);
+    this.ctx.font = `${this.fontSize}px 'Fira Code', 'Courier New', monospace`;
+
+    // Process click ripples
+    for (let r = this.ripples.length - 1; r >= 0; r--) {
+      const rip = this.ripples[r];
+      rip.radius += rip.speed;
+      rip.alpha *= 0.94;
+      if (rip.alpha < 0.03 || rip.radius > rip.maxRadius) {
+        this.ripples.splice(r, 1);
       }
     }
 
-    // Update & Render Particles
-    for (let i = 0; i < this.particles.length; i++) {
-      const p = this.particles[i];
+    for (let i = 0; i < this.columns; i++) {
+      const char = this.getRandomChar();
+      const x = i * this.fontSize;
+      const y = this.drops[i] * this.fontSize;
 
-      p.x += p.vx;
-      p.y += p.vy;
-
-      // Friction damping
-      p.vx *= 0.99;
-      p.vy *= 0.99;
-
-      // Ambient drift
-      if (Math.abs(p.vx) < 0.2) p.vx += (Math.random() - 0.5) * 0.1;
-      if (Math.abs(p.vy) < 0.2) p.vy += (Math.random() - 0.5) * 0.1;
-
-      // Screen boundary bounce
-      if (p.x < 0) { p.x = 0; p.vx *= -1; }
-      if (p.x > this.canvas.width) { p.x = this.canvas.width; p.vx *= -1; }
-      if (p.y < 0) { p.y = 0; p.vy *= -1; }
-      if (p.y > this.canvas.height) { p.y = this.canvas.height; p.vy *= -1; }
-
-      // Mouse Galvanic Connection
+      // Mouse proximity interaction: glyphs near cursor energize
+      let isNearMouse = false;
       if (this.mouse.x !== null && this.mouse.y !== null) {
-        const dx = this.mouse.x - p.x;
-        const dy = this.mouse.y - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < mouseConnectDist) {
-          const alpha = 1 - dist / mouseConnectDist;
-          this.ctx.strokeStyle = `rgba(0, 255, 102, ${alpha * 0.65})`;
-          this.ctx.lineWidth = 1.4;
-          this.ctx.beginPath();
-          this.ctx.moveTo(p.x, p.y);
-          this.ctx.lineTo(this.mouse.x, this.mouse.y);
-          this.ctx.stroke();
-
-          // Magnetic pull toward cursor
-          p.vx += (dx / dist) * 0.04;
-          p.vy += (dy / dist) * 0.04;
+        const dx = x - this.mouse.x;
+        const dy = y - this.mouse.y;
+        if (dx * dx + dy * dy < this.mouse.radius * this.mouse.radius) {
+          isNearMouse = true;
         }
       }
 
-      // Inter-particle Galvanic Filaments
-      for (let j = i + 1; j < this.particles.length; j++) {
-        const p2 = this.particles[j];
-        const dx = p.x - p2.x;
-        const dy = p.y - p2.y;
+      // Ripple proximity: characters light up along shockwave front
+      let isNearRipple = false;
+      for (const rip of this.ripples) {
+        const dx = x - rip.x;
+        const dy = y - rip.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < connectDist) {
-          const alpha = 1 - dist / connectDist;
-          this.ctx.strokeStyle = `rgba(0, 255, 102, ${alpha * 0.28})`;
-          this.ctx.lineWidth = 0.8;
-          this.ctx.beginPath();
-          this.ctx.moveTo(p.x, p.y);
-          this.ctx.lineTo(p2.x, p2.y);
-          this.ctx.stroke();
+        if (Math.abs(dist - rip.radius) < 28) {
+          isNearRipple = true;
+          break;
         }
       }
 
-      // Draw Energy Node
-      this.ctx.beginPath();
-      this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      this.ctx.fillStyle = p.baseColor;
-      this.ctx.shadowBlur = 8;
-      this.ctx.shadowColor = '#00ff66';
-      this.ctx.fill();
+      // Head character / Lead drop is bright white with neon glow
+      if (isNearMouse || isNearRipple) {
+        this.ctx.fillStyle = '#ffffff';
+        this.ctx.shadowBlur = 12;
+        this.ctx.shadowColor = '#00ff66';
+      } else if (Math.random() > 0.86) {
+        // Glowing lead character
+        this.ctx.fillStyle = '#eaffea';
+        this.ctx.shadowBlur = 9;
+        this.ctx.shadowColor = '#39ff14';
+      } else {
+        // Classic Matrix green trailing code stream
+        this.ctx.fillStyle = '#00ff66';
+        this.ctx.shadowBlur = 3;
+        this.ctx.shadowColor = '#00aa33';
+      }
+
+      // Render character glyph
+      if (y > 0) {
+        this.ctx.fillText(char, x, y);
+      }
+
       this.ctx.shadowBlur = 0;
-    }
 
-    requestAnimationFrame(() => this.animate());
+      // Advance stream downward
+      this.drops[i] += this.speeds[i];
+
+      // Reset when column stream scrolls below screen with random delay
+      if (this.drops[i] * this.fontSize > this.canvas.height && Math.random() > 0.972) {
+        this.drops[i] = Math.floor(Math.random() * -16);
+        this.speeds[i] = Math.random() * 0.55 + 0.65;
+      }
+    }
   }
 }
 
@@ -410,11 +393,11 @@ class OmnitrixPortfolio {
     }, 150);
   }
 
-  // --- Canvas VFX ---
+  // --- Canvas VFX: Matrix Digital Rain ---
   setupVFX() {
     const canvas = document.getElementById('vfx-canvas');
     if (canvas) {
-      this.vfx = new GalvanicParticleEngine(canvas);
+      this.vfx = new MatrixRainEngine(canvas);
     }
   }
 
