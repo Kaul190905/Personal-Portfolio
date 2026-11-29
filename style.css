@@ -1133,93 +1133,288 @@ section {
 }
 
 /* ==========================================================================
-   SERVICES SECTION ("OMNITRIX ALIEN MODALITIES")
+   SERVICES SECTION: FUTURISTIC HUD COMPETENCIES
    ========================================================================== */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(33rem, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 3.2rem;
+  max-width: 140rem;
+  margin: 0 auto;
 }
 
+@media (min-width: 1100px) {
+  .services-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .services-grid .service-card:nth-child(1),
+  .services-grid .service-card:nth-child(2),
+  .services-grid .service-card:nth-child(3) {
+    grid-column: span 2;
+  }
+  .services-grid .service-card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .services-grid .service-card:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+}
+
+@media (max-width: 1099px) and (min-width: 768px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .services-grid .service-card:nth-child(5) {
+    grid-column: span 2;
+    max-width: 60rem;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Futuristic Cyber HUD Service Card */
 .service-card {
+  position: relative;
+  background: rgba(10, 16, 12, 0.88);
+  border: 1px solid rgba(0, 255, 102, 0.22);
+  border-radius: 2rem;
+  padding: 3rem 2.8rem 2.8rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 255, 102, 0.03);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.service-top-row {
+/* Cyber Corner Chamfer Accents */
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  background: linear-gradient(135deg, transparent 50%, rgba(0, 255, 102, 0.3) 50%, var(--omni-green) 100%);
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+  pointer-events: none;
+  transition: var(--transition-fast);
+}
+
+.service-card:hover::before {
+  background: linear-gradient(135deg, transparent 50%, var(--omni-green) 50%, var(--omni-green-bright) 100%);
+  filter: drop-shadow(0 0 6px var(--omni-green));
+}
+
+/* Interactive Laser Scanner Sweep on Hover */
+.card-laser-scanner {
+  position: absolute;
+  top: -60%;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  background: linear-gradient(to bottom, transparent, rgba(0, 255, 102, 0.08) 70%, rgba(93, 255, 46, 0.25) 100%);
+  border-bottom: 2px solid var(--omni-green-bright);
+  box-shadow: 0 0 14px var(--omni-green);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.service-card:hover .card-laser-scanner {
+  opacity: 1;
+  animation: laserScanDown 2s ease-in-out infinite;
+}
+
+@keyframes laserScanDown {
+  0% { top: -45%; }
+  100% { top: 125%; }
+}
+
+.service-card:hover {
+  border-color: var(--omni-green);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 255, 102, 0.28), inset 0 0 25px rgba(0, 255, 102, 0.08);
+}
+
+/* Card Top HUD Telemetry Bar */
+.service-hud-bar {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 2rem;
-}
-
-.service-icon-box {
-  width: 6.5rem;
-  height: 6.5rem;
-  border-radius: var(--radius-md);
-  background: rgba(0, 255, 102, 0.08);
-  border: 1px solid var(--glass-border);
-  display: flex;
-  justify-content: center;
   align-items: center;
-  font-size: 2.8rem;
-  color: var(--omni-green-bright);
-  transition: var(--transition-fast);
-  box-shadow: 0 0 15px rgba(0, 255, 102, 0.15);
+  margin-bottom: 2.2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px dashed rgba(0, 255, 102, 0.2);
 }
 
-.service-card:hover .service-icon-box {
+.hud-mod-index {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.08rem;
+}
+
+.hud-blip {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
   background: var(--omni-green);
-  color: #000000;
-  transform: scale(1.1) rotate(5deg);
-  box-shadow: var(--glow-omni);
+  box-shadow: 0 0 8px var(--omni-green);
+  animation: pulse-blip 1.8s infinite;
+}
+
+@keyframes pulse-blip {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 12px var(--omni-green-bright); }
 }
 
 .service-badge,
 .alien-archetype-tag {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-family: var(--font-tech);
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.12rem;
   text-transform: uppercase;
   color: var(--omni-green);
-  background: rgba(0, 255, 102, 0.12);
+  background: rgba(0, 255, 102, 0.1);
   border: 1px solid var(--glass-border);
-  padding: 0.4rem 1.2rem;
+  padding: 0.35rem 1.2rem;
   border-radius: var(--radius-full);
+  box-shadow: 0 0 10px rgba(0, 255, 102, 0.1);
 }
 
+/* Glowing Icon Chamber Pod */
+.service-icon-pod {
+  position: relative;
+  width: 6.8rem;
+  height: 6.8rem;
+  margin-bottom: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pod-glow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 1.8rem;
+  background: radial-gradient(circle, rgba(0, 255, 102, 0.4) 0%, transparent 70%);
+  filter: blur(8px);
+  opacity: 0.5;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.service-card:hover .pod-glow {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.pod-icon {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.6rem;
+  background: rgba(14, 22, 17, 0.95);
+  border: 1.5px solid rgba(0, 255, 102, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  color: var(--omni-green-bright);
+  box-shadow: 0 0 18px rgba(0, 255, 102, 0.2), inset 0 0 14px rgba(0, 255, 102, 0.1);
+  transition: all 0.35s ease;
+}
+
+.service-card:hover .pod-icon {
+  background: linear-gradient(135deg, var(--omni-green-bright) 0%, var(--omni-green) 100%);
+  color: #000000;
+  border-color: var(--omni-green-bright);
+  box-shadow: var(--glow-omni-intense);
+  transform: scale(1.08) rotate(4deg);
+}
+
+/* Card Title & Content */
 .service-card h3 {
   font-family: var(--font-display);
   font-size: 2.1rem;
   font-weight: 800;
   letter-spacing: 0.05rem;
-  margin-bottom: 1.2rem;
   color: #ffffff;
+  margin-bottom: 1rem;
+  line-height: 1.35;
+}
+
+.cyber-divider {
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--omni-green) 0%, rgba(0, 255, 102, 0.3) 50%, transparent 100%);
+  margin-bottom: 1.6rem;
+  position: relative;
+}
+
+.cyber-divider::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -2.5px;
+  width: 10px;
+  height: 6px;
+  background: var(--omni-green-bright);
+  box-shadow: 0 0 8px var(--omni-green);
+  border-radius: 1px;
 }
 
 .service-card p {
+  font-family: var(--font-body);
   font-size: 1.55rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   line-height: 1.7;
-  margin-bottom: 2.4rem;
+  margin-bottom: 2.6rem;
 }
 
+/* Tech Tags */
 .service-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
+  margin-top: auto;
 }
 
-.tech-tag {
+.service-tags .tech-tag {
   font-family: var(--font-mono);
   font-size: 1.2rem;
-  padding: 0.4rem 1.1rem;
+  font-weight: 500;
+  padding: 0.5rem 1.2rem;
   border-radius: var(--radius-sm);
   background: rgba(0, 255, 102, 0.06);
   color: var(--text-secondary);
-  border: 1px solid var(--glass-border);
+  border: 1px solid rgba(0, 255, 102, 0.2);
+  transition: var(--transition-fast);
+}
+
+.service-card:hover .service-tags .tech-tag {
+  border-color: rgba(0, 255, 102, 0.4);
+}
+
+.service-tags .tech-tag:hover {
+  background: rgba(0, 255, 102, 0.18);
+  color: var(--omni-green-bright);
+  border-color: var(--omni-green);
+  box-shadow: 0 0 10px rgba(0, 255, 102, 0.35);
+  transform: translateY(-2px);
 }
 
 /* ==========================================================================
