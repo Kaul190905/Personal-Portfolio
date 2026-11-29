@@ -49,7 +49,7 @@ class OmnitrixAudioEngine {
       this.init();
       if (!this.ctx) return;
       const t = this.ctx.currentTime;
-      
+
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       const filter = this.ctx.createBiquadFilter();
@@ -303,6 +303,7 @@ class OmnitrixPortfolio {
     this.setupVFX();
     this.setupTypingEffect();
     this.setup3DTilt();
+    this.setupSkillsShowcase();
     this.setupOmnitrixProjectShowcase();
     this.setupNavigation();
     this.setupScrollProgress();
@@ -444,6 +445,7 @@ class OmnitrixPortfolio {
       setTimeout(type, speed);
     };
 
+
     type();
   }
 
@@ -474,6 +476,277 @@ class OmnitrixPortfolio {
         card.style.setProperty('--mouse-x', '-999px');
         card.style.setProperty('--mouse-y', '-999px');
       });
+    });
+  }
+
+  // --- Continuous Rotating Single-Skill Showcase ---
+  setupSkillsShowcase() {
+    const container = document.getElementById('skillsRotatorModule');
+    const contentArea = document.getElementById('skillsActiveCardContent');
+    const counterEl = document.getElementById('skillDomainCounter');
+    const modePill = document.getElementById('rotatorModePill');
+    const progressBar = document.getElementById('skillsProgressBar');
+    const prevBtn = document.getElementById('prevSkillDomainBtn');
+    const nextBtn = document.getElementById('nextSkillDomainBtn');
+    const tabBtns = document.querySelectorAll('.domain-tab-btn');
+    const dotPips = document.querySelectorAll('.indicator-dot');
+
+    if (!container || !contentArea) return;
+
+    const skillDomains = [
+      {
+        id: '01',
+        tier: 'Client Architecture',
+        tierIcon: 'fa-solid fa-code',
+        title: 'Frontend Development & Modern Web',
+        description: 'Architecting responsive, high-performance web applications using modern component ecosystems, type-safe data contracts, and fluid state management.',
+        skills: [
+          { name: 'React.js', icon: 'fa-brands fa-react', iconColor: '#61DAFB', desc: 'Component Architecture, Custom Hooks & Context', tag: 'MODERN SPA' },
+          { name: 'TypeScript', icon: 'fa-solid fa-code', iconColor: '#3178C6', desc: 'Static Typing, Interfaces & Scalable Contracts', tag: 'TYPE SAFETY' },
+          { name: 'Next.js', icon: 'fa-solid fa-bolt', iconColor: '#ffffff', desc: 'Server-Side Rendering, App Router & Static Gen', tag: 'SSR / SSG' },
+          { name: 'JavaScript (ES6+)', icon: 'fa-brands fa-js', iconColor: '#F7DF1E', desc: 'Async / Await, Promises & Functional Patterns', tag: 'CORE LOGIC' },
+          { name: 'Tailwind CSS & SCSS', icon: 'fa-brands fa-css3-alt', iconColor: '#38BDF8', desc: 'Utility-First Systems & Responsive Layouts', tag: 'DESIGN SYSTEMS' },
+          { name: 'HTML5 & Semantic Web', icon: 'fa-brands fa-html5', iconColor: '#E34F26', desc: 'Accessible Markup, SEO & Semantic Structure', tag: 'STANDARDS' },
+          { name: 'State Management', icon: 'fa-solid fa-layer-group', iconColor: '#764ABC', desc: 'Redux Toolkit, Context API & Reactive Stores', tag: 'GLOBAL STATE' },
+          { name: 'Responsive UI/UX', icon: 'fa-solid fa-wand-magic-sparkles', iconColor: '#00ff66', desc: 'Mobile-First Adaptation & Fluid Transitions', tag: 'ADAPTIVE UX' }
+        ]
+      },
+      {
+        id: '02',
+        tier: 'Server & Services',
+        tierIcon: 'fa-solid fa-server',
+        title: 'Backend Engineering & Distributed Systems',
+        description: 'Engineering robust server-side architectures, high-throughput RESTful APIs, event-driven pipelines, and secure authentication protocols.',
+        skills: [
+          { name: 'Node.js & Express.js', icon: 'fa-brands fa-node-js', iconColor: '#68A063', desc: 'Asynchronous Event Loop & High-Throughput APIs', tag: 'RUNTIME & APIS' },
+          { name: 'Python & FastAPI', icon: 'fa-brands fa-python', iconColor: '#3776AB', desc: 'Microservices, Data Scripts & Async Routing', tag: 'BACKEND SERVICES' },
+          { name: 'Java & OOP Architecture', icon: 'fa-brands fa-java', iconColor: '#f89820', desc: 'Object-Oriented Design & Desktop Application Logic', tag: 'ENTERPRISE OOP' },
+          { name: 'C Language', icon: 'fa-solid fa-c', iconColor: '#00599C', desc: 'Low-Level Memory Management & Systems Programming', tag: 'SYSTEMS CODE' },
+          { name: 'RESTful API Engineering', icon: 'fa-solid fa-network-wired', iconColor: '#00ff66', desc: 'Stateless Endpoints, CRUD Operations & Status Protocols', tag: 'API PROTOCOLS' },
+          { name: 'Microservices Design', icon: 'fa-solid fa-cubes', iconColor: '#00E5FF', desc: 'Decoupled Service Boundaries & Inter-Service Messaging', tag: 'DISTRIBUTED' },
+          { name: 'Authentication & Security', icon: 'fa-solid fa-shield-halved', iconColor: '#5dff2e', desc: 'JWT Tokens, OAuth2 Handshakes & Role-Based Access', tag: 'SECURE AUTH' },
+          { name: 'WebSockets & Event Streams', icon: 'fa-solid fa-bolt-lightning', iconColor: '#F7DF1E', desc: 'Real-Time Bi-Directional Feeds & Event Pipelines', tag: 'REAL-TIME' }
+        ]
+      },
+      {
+        id: '03',
+        tier: 'Data Storage',
+        tierIcon: 'fa-solid fa-database',
+        title: 'Database Architecture & High-Speed Caching',
+        description: 'Structuring normalized relational schemas, NoSQL document clusters, query execution plans, and fast in-memory key-value caching.',
+        skills: [
+          { name: 'PostgreSQL', icon: 'fa-solid fa-database', iconColor: '#336791', desc: 'Complex Joins, Window Functions & CTE Execution', tag: 'RELATIONAL SQL' },
+          { name: 'MySQL', icon: 'fa-solid fa-table', iconColor: '#00758F', desc: 'ACID Transactions, Table Indexing & Referential Integrity', tag: 'ACID STORAGE' },
+          { name: 'MongoDB', icon: 'fa-solid fa-leaf', iconColor: '#47A248', desc: 'Document Modeling, Aggregation Pipelines & Sharding', tag: 'NOSQL CLUSTERS' },
+          { name: 'Redis Cache', icon: 'fa-solid fa-memory', iconColor: '#DC382D', desc: 'In-Memory Key-Value Caching, Pub/Sub & Session Storage', tag: 'FAST CACHING' },
+          { name: 'Schema Design & 3NF', icon: 'fa-solid fa-diagram-project', iconColor: '#00ff66', desc: 'Normalization, Entity Relationships & Foreign Keys', tag: 'DATA MODELING' },
+          { name: 'Query Optimization', icon: 'fa-solid fa-gauge-high', iconColor: '#FFA116', desc: 'Index Profiling, Query Execution Plans & Latency Trimming', tag: 'PERFORMANCE' },
+          { name: 'Data Integrity & Migrations', icon: 'fa-solid fa-lock', iconColor: '#5dff2e', desc: 'Safe Migration Scripts, Constraints & Schema Versioning', tag: 'INTEGRITY' },
+          { name: 'ORM & Data Access', icon: 'fa-solid fa-bezier-curve', iconColor: '#68A063', desc: 'Type-Safe ORM Mappings, Query Builders & DB Clients', tag: 'DATA ACCESS' }
+        ]
+      },
+      {
+        id: '04',
+        tier: 'Cloud & Infrastructure',
+        tierIcon: 'fa-solid fa-cloud',
+        title: 'DevOps, Cloud Platforms & CI/CD Automation',
+        description: 'Streamlining automated delivery pipelines, containerizing applications with Docker, and provisioning resilient cloud deployment environments.',
+        skills: [
+          { name: 'Docker & Containers', icon: 'fa-brands fa-docker', iconColor: '#2496ED', desc: 'Multi-Stage Dockerfiles, Isolation & Composition', tag: 'CONTAINERIZATION' },
+          { name: 'CI/CD Pipelines', icon: 'fa-solid fa-infinity', iconColor: '#2088FF', desc: 'GitHub Actions Automated Testing, Linting & Build Workflows', tag: 'CONTINUOUS INTEGRATION' },
+          { name: 'Linux & Shell Scripting', icon: 'fa-brands fa-linux', iconColor: '#FCC624', desc: 'Bash Scripting, Permissions, Processes & Sysadmin', tag: 'UNIX SYSTEMS' },
+          { name: 'Cloud Deployments', icon: 'fa-solid fa-cloud', iconColor: '#FF9900', desc: 'Vercel, AWS EC2 / S3, Render & Cloudflare Edge', tag: 'CLOUD HOSTING' },
+          { name: 'Git Version Control', icon: 'fa-brands fa-git-alt', iconColor: '#F05032', desc: 'Git Flow, Trunk-Based Development, Rebase & Hooks', tag: 'VERSION CONTROL' },
+          { name: 'Reverse Proxies & Nginx', icon: 'fa-solid fa-server', iconColor: '#009639', desc: 'Routing, SSL Certificates, Gzip Compression & Load Proxy', tag: 'WEB PROXIES' },
+          { name: 'Environment Security', icon: 'fa-solid fa-key', iconColor: '#5dff2e', desc: 'Isolated Secrets, Environment Variables & Config Walls', tag: 'APP SECURITY' },
+          { name: 'Runtime Health & Monitoring', icon: 'fa-solid fa-chart-line', iconColor: '#00ff66', desc: 'Structured Logging, Metrics & Error Tracking', tag: 'OBSERVABILITY' }
+        ]
+      },
+      {
+        id: '05',
+        tier: 'Computer Science Core',
+        tierIcon: 'fa-solid fa-microchip',
+        title: 'Algorithms, Data Structures & System Architecture',
+        description: 'Solving complex computational problems with optimized algorithmic efficiency, robust data structures, and maintainable software patterns.',
+        skills: [
+          { name: 'Data Structures', icon: 'fa-solid fa-sitemap', iconColor: '#00ff66', desc: 'Trees, Graphs, Hash Maps, Stacks, Queues & Heaps', tag: 'CORE CS' },
+          { name: 'Algorithmic Optimization', icon: 'fa-solid fa-microchip', iconColor: '#5dff2e', desc: 'Dynamic Programming, Binary Search, DFS/BFS & Greedy', tag: 'EFFICIENCY' },
+          { name: 'System Design Fundamentals', icon: 'fa-solid fa-network-wired', iconColor: '#61DAFB', desc: 'Horizontal Scaling, Caching Layers & Load Distribution', tag: 'SCALABILITY' },
+          { name: 'Object-Oriented Design', icon: 'fa-solid fa-cube', iconColor: '#f89820', desc: 'SOLID Principles, Design Patterns & Encapsulation', tag: 'ARCHITECTURE' },
+          { name: 'Big-O Complexity Analysis', icon: 'fa-solid fa-calculator', iconColor: '#FFA116', desc: 'Time & Space Complexity Benchmarks & Optimization', tag: 'COMPUTATION' },
+          { name: 'Test-Driven Development', icon: 'fa-solid fa-vial-circle-check', iconColor: '#47A248', desc: 'Unit Testing, Integration Verification & Test Suites', tag: 'SOFTWARE QA' },
+          { name: 'Competitive Problem Solving', icon: 'fa-solid fa-brain', iconColor: '#DC382D', desc: 'High-Pressure Hackathon Logic & Rapid Algorithm Prototyping', tag: 'HACKATHONS' },
+          { name: 'Clean Code & Refactoring', icon: 'fa-solid fa-code-commit', iconColor: '#00ff66', desc: 'Readability, Modularity & Maintainable Architecture', tag: 'CODE QUALITY' }
+        ]
+      },
+      {
+        id: '06',
+        tier: 'Productivity & Tooling',
+        tierIcon: 'fa-solid fa-toolbox',
+        title: 'Developer Tooling, UI/UX Prototyping & Workflow',
+        description: 'Utilizing modern developer environments, interface prototyping suites, API inspection platforms, and collaborative engineering pipelines.',
+        skills: [
+          { name: 'Figma UI/UX Prototyping', icon: 'fa-brands fa-figma', iconColor: '#F24E1E', desc: 'Wireframing, High-Fidelity Mockups & Interactive Prototypes', tag: 'UI/UX DESIGN' },
+          { name: 'VS Code & Dev Environment', icon: 'fa-solid fa-code', iconColor: '#007ACC', desc: 'Debugger Breakpoints, Custom Tooling & Linting Config', tag: 'IDE WORKFLOW' },
+          { name: 'Postman & API Client Testing', icon: 'fa-solid fa-paper-plane', iconColor: '#FF6C37', desc: 'Mock Servers, Automated Endpoint Tests & Header Auth', tag: 'API TESTING' },
+          { name: 'Godot Engine', icon: 'fa-solid fa-gamepad', iconColor: '#478CBF', desc: '2D/3D Node Hierarchy, Physics & Game Logic Scripting', tag: 'SIMULATION' },
+          { name: 'NPM & Modern Bundlers', icon: 'fa-brands fa-npm', iconColor: '#CB3837', desc: 'Vite, Webpack, Package Scripts & Dependency Audits', tag: 'BUILD TOOLS' },
+          { name: 'GitHub Collaboration & PRs', icon: 'fa-brands fa-github', iconColor: '#ffffff', desc: 'Pull Requests, Code Review Etiquette & Issue Tracking', tag: 'TEAM WORKFLOW' },
+          { name: 'Browser DevTools Profiling', icon: 'fa-brands fa-chrome', iconColor: '#4285F4', desc: 'Network Waterfalls, Memory Profiling & DOM Performance', tag: 'PERFORMANCE' },
+          { name: 'Agile & Rapid Sprints', icon: 'fa-solid fa-list-check', iconColor: '#00ff66', desc: 'Iterative Delivery, Milestone Tracking & Fast Turnaround', tag: 'EXECUTION' }
+        ]
+      }
+    ];
+
+    let currentIndex = 0;
+    const ROTATION_INTERVAL = 4500; // 4.5s per domain
+    let isPaused = false;
+    let elapsed = 0;
+    let lastTimestamp = performance.now();
+
+    const renderDomain = (index, isManual = false) => {
+      currentIndex = index;
+      const domain = skillDomains[currentIndex];
+
+      if (counterEl) {
+        counterEl.textContent = `${domain.id} / 06`;
+      }
+
+      // Update tabs
+      tabBtns.forEach((btn, idx) => {
+        const isActive = idx === currentIndex;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      // Update indicator dots
+      dotPips.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentIndex);
+      });
+
+      // Build HTML
+      const skillsHtml = domain.skills.map(skill => `
+        <div class="domain-skill-pill">
+          <div class="skill-pill-left">
+            <div class="skill-icon-wrap">
+              <i class="${skill.icon}" style="color: ${skill.iconColor};"></i>
+            </div>
+            <div class="skill-info">
+              <span class="skill-title">${skill.name}</span>
+              <span class="skill-desc">${skill.desc}</span>
+            </div>
+          </div>
+          <span class="skill-level-badge">${skill.tag}</span>
+        </div>
+      `).join('');
+
+      contentArea.innerHTML = `
+        <div class="domain-card-header">
+          <div class="domain-badge-row">
+            <span class="domain-code-id">DOMAIN // ${domain.id}</span>
+            <span class="domain-tier-tag"><i class="${domain.tierIcon}"></i> ${domain.tier}</span>
+          </div>
+          <h3 class="domain-title">${domain.title}</h3>
+          <p class="domain-desc">${domain.description}</p>
+        </div>
+        <div class="domain-skills-grid">
+          ${skillsHtml}
+        </div>
+      `;
+
+      // Trigger animation restart
+      contentArea.style.animation = 'none';
+      contentArea.offsetHeight; // trigger reflow
+      contentArea.style.animation = 'domainFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+
+      // Reset progress
+      elapsed = 0;
+      if (progressBar) {
+        progressBar.style.width = '0%';
+      }
+
+      if (isManual && this.audio) {
+        this.audio.playDialClick();
+      }
+    };
+
+    // Render initial domain
+    renderDomain(0);
+
+    // Continuous Animation Loop via requestAnimationFrame
+    const loop = (timestamp) => {
+      const delta = timestamp - lastTimestamp;
+      lastTimestamp = timestamp;
+
+      if (!isPaused) {
+        elapsed += delta;
+        const progressPct = Math.min((elapsed / ROTATION_INTERVAL) * 100, 100);
+        if (progressBar) {
+          progressBar.style.width = `${progressPct.toFixed(1)}%`;
+        }
+
+        if (elapsed >= ROTATION_INTERVAL) {
+          currentIndex = (currentIndex + 1) % skillDomains.length;
+          renderDomain(currentIndex);
+        }
+      }
+
+      requestAnimationFrame(loop);
+    };
+
+    requestAnimationFrame(loop);
+
+    // Tab buttons click handler
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-index'), 10);
+        if (!isNaN(idx) && idx !== currentIndex) {
+          renderDomain(idx, true);
+        }
+      });
+    });
+
+    // Indicator dots click handler
+    dotPips.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-index'), 10);
+        if (!isNaN(idx) && idx !== currentIndex) {
+          renderDomain(idx, true);
+        }
+      });
+    });
+
+    // Nav Arrows
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        const prevIdx = (currentIndex - 1 + skillDomains.length) % skillDomains.length;
+        renderDomain(prevIdx, true);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const nextIdx = (currentIndex + 1) % skillDomains.length;
+        renderDomain(nextIdx, true);
+      });
+    }
+
+    // Hover pause / resume handling
+    container.addEventListener('mouseenter', () => {
+      isPaused = true;
+      if (modePill) {
+        modePill.classList.add('paused');
+        modePill.innerHTML = '<i class="fas fa-pause"></i> PAUSED (HOVER)';
+      }
+    });
+
+    container.addEventListener('mouseleave', () => {
+      isPaused = false;
+      lastTimestamp = performance.now();
+      if (modePill) {
+        modePill.classList.remove('paused');
+        modePill.innerHTML = '<i class="fas fa-arrows-rotate fa-spin-pulse"></i> AUTO-ROTATING';
+      }
     });
   }
 
