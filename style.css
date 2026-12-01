@@ -44,9 +44,9 @@
 
   /* Glassmorphism & Radii */
   --glass-bg: rgba(10, 16, 12, 0.82);
-  --glass-card: rgba(18, 26, 21, 0.75);
-  --glass-border: rgba(0, 255, 102, 0.22);
-  --glass-border-hover: rgba(0, 255, 102, 0.7);
+  --glass-card: transparent;
+  --glass-border: rgba(0, 255, 102, 0.28);
+  --glass-border-hover: rgba(0, 255, 102, 0.75);
 
   --radius-sm: 0.6rem;
   --radius-md: 1.2rem;
@@ -895,12 +895,11 @@ section {
 }
 
 .hero-metric-card {
-  background: var(--glass-card);
+  background: transparent;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   padding: 2.4rem 2.8rem;
-  backdrop-filter: blur(15px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   transition: var(--transition-fast);
   position: relative;
   overflow: hidden;
@@ -1108,13 +1107,11 @@ section {
    3D TILT CARDS & HUD REVEAL BASES
    ========================================================================== */
 .card-tilt {
-  background: var(--glass-card);
+  background: transparent;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: 3.2rem;
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   transition: transform 0.25s ease-out, border-color var(--transition-fast), box-shadow var(--transition-fast);
   position: relative;
   overflow: hidden;
@@ -1191,13 +1188,11 @@ section {
 /* Futuristic Cyber HUD Service Card */
 .service-card {
   position: relative;
-  background: rgba(10, 16, 12, 0.88);
-  border: 1px solid rgba(0, 255, 102, 0.22);
+  background: transparent;
+  border: 1px solid rgba(0, 255, 102, 0.26);
   border-radius: 2rem;
   padding: 3rem 2.8rem 2.8rem;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 255, 102, 0.03);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 0 20px rgba(0, 255, 102, 0.03);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
   display: flex;
@@ -1435,12 +1430,12 @@ section {
 .skills-ticker-marquee {
   display: flex;
   align-items: center;
-  background: rgba(10, 16, 12, 0.85);
-  border: 1px solid rgba(0, 255, 102, 0.25);
+  background: transparent;
+  border: 1px solid rgba(0, 255, 102, 0.28);
   border-radius: 1.6rem;
   padding: 1rem 1.6rem;
   margin-bottom: 3.5rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   position: relative;
   overflow: hidden;
 }
@@ -1509,8 +1504,8 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
-  background: rgba(18, 26, 21, 0.85);
-  border: 1px solid rgba(0, 255, 102, 0.2);
+  background: transparent;
+  border: 1px solid rgba(0, 255, 102, 0.24);
   border-radius: 999px;
   padding: 0.6rem 1.4rem;
   font-size: 1.35rem;
@@ -1535,13 +1530,11 @@ section {
    ========================================================================== */
 
 .skills-hologram-stage-wrap {
-  background: rgba(8, 14, 10, 0.92);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  background: transparent;
   border: 1px solid rgba(0, 255, 102, 0.3);
   border-radius: 2.6rem;
   padding: 3rem 3.5rem;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 45px rgba(0, 255, 102, 0.1);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 45px rgba(0, 255, 102, 0.1);
   position: relative;
   overflow: hidden;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -1792,11 +1785,9 @@ section {
   width: 220px;
   height: 310px;
   border-radius: 2rem;
-  background: rgba(10, 22, 14, 0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1.5px solid rgba(0, 255, 102, 0.3);
-  box-shadow: 0 0 25px rgba(0, 255, 102, 0.18), inset 0 0 20px rgba(0, 255, 102, 0.08);
+  background: transparent;
+  border: 1.5px solid rgba(0, 255, 102, 0.35);
+  box-shadow: 0 0 25px rgba(0, 255, 102, 0.18), inset 0 0 20px rgba(0, 255, 102, 0.06);
   padding: 2rem 1.6rem;
   display: flex;
   flex-direction: column;
@@ -1846,8 +1837,8 @@ section {
 .holo-card.is-front-center {
   border-color: #00ff66;
   border-width: 2px;
-  box-shadow: 0 0 45px rgba(0, 255, 102, 0.65), inset 0 0 30px rgba(0, 255, 102, 0.25);
-  background: rgba(12, 28, 18, 0.88);
+  box-shadow: 0 0 45px rgba(0, 255, 102, 0.65), inset 0 0 30px rgba(0, 255, 102, 0.2);
+  background: transparent;
 }
 
 /* Card Header inside Hologram Card */
@@ -2038,11 +2029,11 @@ section {
 
 /* Focused Hologram Telemetry Card */
 .hologram-focused-telemetry {
-  background: rgba(12, 22, 16, 0.88);
+  background: transparent;
   border: 1px solid rgba(0, 255, 102, 0.28);
   border-radius: 2rem;
   padding: 2.8rem 3.2rem;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
   animation: holoFocusFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   position: relative;
   overflow: hidden;
@@ -2121,14 +2112,14 @@ section {
   align-items: center;
   gap: 1.2rem;
   padding: 1.1rem 1.5rem;
-  background: rgba(18, 30, 22, 0.85);
-  border: 1px solid rgba(0, 255, 102, 0.2);
+  background: transparent;
+  border: 1px solid rgba(0, 255, 102, 0.24);
   border-radius: 1.2rem;
   transition: all 0.25s ease;
 }
 
 .telemetry-skill-chip:hover {
-  background: rgba(22, 38, 28, 0.95);
+  background: transparent;
   border-color: var(--omni-green);
   transform: translateX(4px);
   box-shadow: 0 0 15px rgba(0, 255, 102, 0.25);
@@ -2356,13 +2347,11 @@ section {
   grid-template-columns: 0.95fr 1.05fr;
   gap: 5.5rem;
   align-items: center;
-  background: var(--glass-card);
+  background: transparent;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: 5rem 4.5rem;
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(0, 255, 102, 0.12);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4), 0 0 35px rgba(0, 255, 102, 0.12);
   position: relative;
   overflow: hidden;
 }
@@ -2599,7 +2588,7 @@ section {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  background: rgba(10, 18, 13, 0.85);
+  background: transparent;
   padding: 1.6rem 2.2rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--glass-border);
@@ -2795,75 +2784,67 @@ section {
 }
 
 /* ==========================================================================
-   EXPERIENCE & EDUCATION TIMELINE (CAREER LOGS)
+   EXPERIENCE & EDUCATION GRID (2-COLUMN LAYOUT)
    ========================================================================== */
 .timeline-wrapper {
-  max-width: 90rem;
+  max-width: 132rem;
   margin: 0 auto;
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+  align-items: stretch;
 }
 
-.timeline-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 2rem;
-  width: 3px;
-  background: linear-gradient(180deg, var(--omni-green-bright), var(--omni-green), var(--omni-cyan));
-  box-shadow: 0 0 10px var(--omni-green);
-  border-radius: var(--radius-full);
+.timeline-line,
+.timeline-marker {
+  display: none;
 }
 
 .timeline-item {
   position: relative;
-  padding-left: 6.5rem;
-  margin-bottom: 4.5rem;
+  padding-left: 0;
+  margin-bottom: 0;
+  display: flex;
 }
 
 .timeline-item:last-child {
   margin-bottom: 0;
+  grid-column: 1 / -1;
+  max-width: calc(50% - 1.5rem);
+  width: 100%;
+  justify-self: center;
 }
 
-.timeline-marker {
-  position: absolute;
-  left: 0.7rem;
-  top: 0.6rem;
-  width: 2.8rem;
-  height: 2.8rem;
-  border-radius: 50%;
-  background: var(--omni-deep-black);
-  border: 3px solid var(--omni-green);
-  box-shadow: var(--glow-omni);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2;
-}
+@media (max-width: 850px) {
+  .timeline-wrapper {
+    grid-template-columns: 1fr;
+  }
 
-.timeline-marker::after {
-  content: '';
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-  background: var(--omni-green-bright);
-  box-shadow: 0 0 8px var(--omni-green-bright);
+  .timeline-item:last-child {
+    grid-column: auto;
+    max-width: 100%;
+  }
 }
 
 .timeline-content {
   position: relative;
   overflow: hidden;
-  background: var(--glass-card);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: transparent;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: 2.8rem;
-  backdrop-filter: blur(15px);
   transition: var(--transition-fast);
 }
 
 .timeline-content:hover {
   border-color: var(--omni-green);
-  transform: translateX(8px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), var(--glow-omni);
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45), var(--glow-omni);
 }
 
 .timeline-header {
@@ -2934,7 +2915,7 @@ section {
   gap: 1.8rem;
   padding: 2rem 2.4rem;
   border-radius: var(--radius-md);
-  background: var(--glass-card);
+  background: transparent;
   border: 1px solid var(--glass-border);
   text-decoration: none;
   color: var(--text-main);
@@ -2981,12 +2962,11 @@ section {
 .contact-form-panel {
   position: relative;
   overflow: hidden;
-  background: var(--glass-card);
+  background: transparent;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: 4rem;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
 }
 
 .form-group {
@@ -3164,7 +3144,7 @@ footer {
 }
 
 .reveal-on-scroll.revealed {
-  animation: matrixCascadeReveal 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
+  animation: matrixCascadeReveal 1.25s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
 }
 
 @keyframes matrixCascadeReveal {
@@ -3212,7 +3192,7 @@ footer {
   box-shadow: 0 4px 18px rgba(0, 255, 102, 0.65);
   pointer-events: none;
   z-index: 40;
-  animation: matrixBeamSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: matrixBeamSweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes matrixBeamSweep {

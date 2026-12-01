@@ -1548,7 +1548,7 @@ class OmnitrixPortfolio {
         groupedParents.add(parent);
         const siblings = Array.from(parent.children).filter(c => c.classList.contains('reveal-on-scroll'));
         siblings.forEach((sib, idx) => {
-          sib.style.setProperty('--reveal-delay', `${Math.min(idx * 95, 360)}ms`);
+          sib.style.setProperty('--reveal-delay', `${Math.min(idx * 130, 480)}ms`);
         });
       }
     });
@@ -1597,8 +1597,8 @@ class OmnitrixPortfolio {
 
         target.classList.add('matrix-decoding-text');
         const totalChars = textNodes.reduce((sum, item) => sum + item.original.length, 0);
-        const duration = Math.min(580, Math.max(320, totalChars * 4));
-        const stagger = Math.min(delayMs, 120) + Math.min(tIdx * 18, 90);
+        const duration = Math.min(1350, Math.max(750, totalChars * 11));
+        const stagger = Math.min(delayMs, 220) + Math.min(tIdx * 35, 160);
 
         setTimeout(() => {
           let startTime = null;
@@ -1607,8 +1607,8 @@ class OmnitrixPortfolio {
           const step = (now) => {
             if (startTime === null) startTime = now;
             const progress = Math.min((now - startTime) / duration, 1);
-            // Refresh unsolved Matrix glyphs every ~45ms so characters flicker like Matrix rain
-            const shouldFlicker = (now - lastScrambleTick) > 45;
+            // Refresh unsolved Matrix glyphs every ~65ms so characters flicker like Matrix rain
+            const shouldFlicker = (now - lastScrambleTick) > 65;
             if (shouldFlicker) lastScrambleTick = now;
 
             textNodes.forEach(({ node: textNode, original }) => {
@@ -1668,7 +1668,7 @@ class OmnitrixPortfolio {
 
       setTimeout(() => {
         beam.remove();
-      }, 880);
+      }, 1250);
     };
 
     const triggerReveal = (el) => {
