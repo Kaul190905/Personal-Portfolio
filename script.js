@@ -2067,26 +2067,72 @@ class OmnitrixPortfolio {
           return;
         }
 
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            name,
-            email,
-            _replyto: email,
-            _subject: `Portfolio Inquiry: ${subject}`,
-            subject,
-            message,
-            _template: 'table'
-          })
-        });
+        const payload = { name, email, subject, message };
+        let delivered = false;
+        let activationRequired = false;
 
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.success === false || result.success === 'false') {
-          throw new Error(result.message || 'Submission service returned an error.');
+        // 1. Primary: Same-origin Vercel Serverless endpoint (/api/contact)
+        try {
+          const apiRes = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (apiRes.ok) {
+            const apiData = await apiRes.json().catch(() => ({}));
+            if (apiData.ok) {
+              delivered = true;
+            }
+          } else if (apiRes.status !== 404 && apiRes.status !== 405) {
+            const apiErr = await apiRes.json().catch(() => ({}));
+            if (apiErr.activationRequired) {
+              activationRequired = true;
+            }
+          }
+        } catch {
+          // Fall through to client-side FormData relay if /api/contact is unavailable
+        }
+
+        // 2. Secondary fallback for purely static hosts (GitHub Pages / Live Server)
+        if (!delivered && !activationRequired) {
+          const formData = new FormData();
+          formData.append('name', name);
+          formData.append('email', email);
+          formData.append('_replyto', email);
+          formData.append('_subject', `Portfolio Inquiry: ${subject}`);
+          formData.append('subject', subject);
+          formData.append('message', message);
+          formData.append('_template', 'table');
+
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: formData
+          });
+
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || result.success === false || result.success === 'false') {
+            if (/activat/i.test(String(result.message || ''))) {
+              activationRequired = true;
+            } else {
+              throw new Error(result.message || 'Submission service returned an error.');
+            }
+          } else {
+            delivered = true;
+          }
+        }
+
+        if (activationRequired) {
+          showMailtoFallback(`One-time form activation was sent to ${recipientEmail}. Click "Activate Form" in your inbox, or use the quick options below:`);
+          return;
+        }
+
+        if (!delivered) {
+          throw new Error('Delivery failed.');
         }
 
         this.audio.playActivate();
@@ -2095,7 +2141,7 @@ class OmnitrixPortfolio {
         btn.classList.add('btn-success');
 
         if (feedback) {
-          feedback.textContent = 'Thank you! Your message has been sent to kaul190905@gmail.com. I will get back to you soon.';
+          feedback.textContent = `Thank you! Your message has been sent to ${recipientEmail}. I will get back to you soon.`;
           feedback.className = 'form-feedback success';
         }
 
