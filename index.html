@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sakthi S - Full Stack Developer & UI/UX Engineer. Interactive developer portfolio showcasing full-stack engineering, web applications, and modern software architectures.">
-    <meta name="keywords" content="Sakthi S, Full Stack Developer, UI/UX Designer, Software Engineer, Portfolio, React, Node.js, Python, JavaScript">
+    <meta name="description"
+        content="Sakthi S - Full Stack Developer & UI/UX Engineer. Interactive developer portfolio showcasing full-stack engineering, web applications, and modern software architectures.">
+    <meta name="keywords"
+        content="Sakthi S, Full Stack Developer, UI/UX Designer, Software Engineer, Portfolio, React, Node.js, Python, JavaScript">
     <meta name="author" content="Sakthi S">
     <meta name="theme-color" content="#00ff66">
 
     <!-- Open Graph Metadata -->
     <meta property="og:title" content="Sakthi S | Full Stack Developer & UI/UX Engineer">
-    <meta property="og:description" content="Full-Stack Developer portfolio featuring interactive UI design, web projects, and software architectures.">
+    <meta property="og:description"
+        content="Full-Stack Developer portfolio featuring interactive UI design, web projects, and software architectures.">
     <meta property="og:type" content="website">
 
     <title>Sakthi S | Full Stack Developer & UI/UX Engineer</title>
@@ -18,40 +22,44 @@
     <!-- Google Fonts & Font Awesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    
+
     <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- Shared Vector Omnitrix SVG Symbols & Filters -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <defs>
             <radialGradient id="omni-bezel-grad" cx="50%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#b4bbc2"/>
-                <stop offset="60%" stop-color="#6d747b"/>
-                <stop offset="100%" stop-color="#2a2e33"/>
+                <stop offset="0%" stop-color="#b4bbc2" />
+                <stop offset="60%" stop-color="#6d747b" />
+                <stop offset="100%" stop-color="#2a2e33" />
             </radialGradient>
             <linearGradient id="omni-green-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#c4ff6a"/>
-                <stop offset="50%" stop-color="#5dff2e"/>
-                <stop offset="100%" stop-color="#00aa33"/>
+                <stop offset="0%" stop-color="#c4ff6a" />
+                <stop offset="50%" stop-color="#5dff2e" />
+                <stop offset="100%" stop-color="#00aa33" />
             </linearGradient>
             <filter id="omni-glow-filter" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feGaussianBlur stdDeviation="4" result="blur" />
                 <feMerge>
-                    <feMergeNode in="blur"/>
-                    <feMergeNode in="SourceGraphic"/>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
                 </feMerge>
             </filter>
             <symbol id="omni-symbol" viewBox="0 0 200 200">
-                <circle cx="100" cy="100" r="96" fill="#121416" stroke="#000000" stroke-width="4"/>
-                <circle cx="100" cy="100" r="88" fill="url(#omni-bezel-grad)" stroke="#1a1c1e" stroke-width="2"/>
-                <circle cx="100" cy="100" r="66" fill="#080c09" stroke="#5dff2e" stroke-width="2.5"/>
+                <circle cx="100" cy="100" r="96" fill="#121416" stroke="#000000" stroke-width="4" />
+                <circle cx="100" cy="100" r="88" fill="url(#omni-bezel-grad)" stroke="#1a1c1e" stroke-width="2" />
+                <circle cx="100" cy="100" r="66" fill="#080c09" stroke="#5dff2e" stroke-width="2.5" />
                 <!-- Classic Omnitrix Green Hourglass / Diamond -->
-                <path d="M40 38 H160 L110 100 L160 162 H40 L90 100 Z" fill="url(#omni-green-grad)" filter="url(#omni-glow-filter)"/>
+                <path d="M40 38 H160 L110 100 L160 162 H40 L90 100 Z" fill="url(#omni-green-grad)"
+                    filter="url(#omni-glow-filter)" />
             </symbol>
         </defs>
     </svg>
@@ -61,7 +69,9 @@
         <div class="loader-dial">
             <div class="loader-dial-ring"></div>
             <div class="loader-dial-core">
-                <svg viewBox="0 0 200 200"><use href="#omni-symbol"/></svg>
+                <svg viewBox="0 0 200 200">
+                    <use href="#omni-symbol" />
+                </svg>
             </div>
         </div>
         <div class="loader-text">INITIALIZING PORTFOLIO...</div>
@@ -83,7 +93,9 @@
     <!-- HUD Navigation Header -->
     <header id="mainHeader">
         <a href="#home" class="logo">
-            <svg class="logo-dial-mini" viewBox="0 0 200 200"><use href="#omni-symbol"/></svg>
+            <svg class="logo-dial-mini" viewBox="0 0 200 200">
+                <use href="#omni-symbol" />
+            </svg>
             <span>Sakthi</span>.S <span class="logo-sub">// PORTFOLIO</span>
         </a>
 
@@ -100,7 +112,8 @@
 
         <!-- Header Actions: Synthesized Audio Toggle & Resume Dossier -->
         <div class="header-actions">
-            <button class="hud-control-btn" id="audioToggle" aria-label="Toggle Sound Effects" title="Toggle Sound Effects">
+            <button class="hud-control-btn" id="audioToggle" aria-label="Toggle Sound Effects"
+                title="Toggle Sound Effects">
                 <i class="fas fa-volume-high"></i>
             </button>
             <a href="resume.pdf" download="Sakthi_S_Resume.pdf" class="nav-resume-btn" title="Download Resume">
@@ -143,9 +156,10 @@
                     <h1 class="hero-headline-name">SAKTHI S</h1>
                     <div class="hero-headline-role">FULL STACK DEVELOPER</div>
                     <p class="hero-summary-text">
-                        Building intelligent software systems, full-stack web applications, and interactive UI/UX experiences—from real-time hackathon solutions to scalable database architectures.
+                        Building intelligent software systems, full-stack web applications, and interactive UI/UX
+                        experiences—from real-time hackathon solutions to scalable database architectures.
                     </p>
-                    
+
                     <div class="hero-action-row">
                         <a href="#projects" class="btn-view-work">
                             View work <i class="fas fa-arrow-down-right"></i>
@@ -157,10 +171,12 @@
 
                     <!-- Social Signals -->
                     <div class="hero-social-strip">
-                        <a href="https://www.linkedin.com/in/sakthi-s-37b8b4313" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="LinkedIn Profile">
+                        <a href="https://www.linkedin.com/in/sakthi-s-37b8b4313" target="_blank"
+                            rel="noopener noreferrer" class="social-pill-btn" aria-label="LinkedIn Profile">
                             <i class="fa-brands fa-linkedin-in"></i>
                         </a>
-                        <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer" class="social-pill-btn" aria-label="GitHub Profile">
+                        <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer"
+                            class="social-pill-btn" aria-label="GitHub Profile">
                             <i class="fa-brands fa-github"></i>
                         </a>
                         <a href="mailto:kaul190905@gmail.com" class="social-pill-btn" aria-label="Email Sakthi">
@@ -229,7 +245,8 @@
             <div class="heading-container reveal-on-scroll">
                 <span class="section-tag"><i class="fas fa-laptop-code"></i> Specializations</span>
                 <h2 class="heading">Core <span class="omni-gradient-text">Competencies</span></h2>
-                <p class="sub-heading">Deploying robust, scalable software capabilities engineered for performance, precision, and architectural elegance.</p>
+                <p class="sub-heading">Deploying robust, scalable software capabilities engineered for performance,
+                    precision, and architectural elegance.</p>
             </div>
 
             <div class="services-grid">
@@ -252,7 +269,8 @@
                         </div>
                         <h3>Full-Stack Web Architecture</h3>
                         <div class="cyber-divider"></div>
-                        <p>Architecting responsive, end-to-end web applications with modern JavaScript, React, Node.js, and clean semantic component structures engineered for fluid cross-platform performance.</p>
+                        <p>Architecting responsive, end-to-end web applications with modern JavaScript, React, Node.js,
+                            and clean semantic component structures engineered for fluid cross-platform performance.</p>
                     </div>
                     <div class="service-tags">
                         <span class="tech-tag">React.js</span>
@@ -282,7 +300,8 @@
                         </div>
                         <h3>API & Microservices Engineering</h3>
                         <div class="cyber-divider"></div>
-                        <p>Designing high-throughput RESTful API architectures, asynchronous event pipelines, webhooks, and secure backend microservices engineered for reliable, scalable data exchange.</p>
+                        <p>Designing high-throughput RESTful API architectures, asynchronous event pipelines, webhooks,
+                            and secure backend microservices engineered for reliable, scalable data exchange.</p>
                     </div>
                     <div class="service-tags">
                         <span class="tech-tag">RESTful APIs</span>
@@ -312,7 +331,8 @@
                         </div>
                         <h3>Database Architecture & Optimization</h3>
                         <div class="cyber-divider"></div>
-                        <p>Structuring relational SQL and document databases with MySQL and MongoDB, implementing ACID-compliant schemas, complex queries, and indexing for high-scale data integrity.</p>
+                        <p>Structuring relational SQL and document databases with MySQL and MongoDB, implementing
+                            ACID-compliant schemas, complex queries, and indexing for high-scale data integrity.</p>
                     </div>
                     <div class="service-tags">
                         <span class="tech-tag">MySQL</span>
@@ -342,7 +362,9 @@
                         </div>
                         <h3>UI/UX & Interactive Design</h3>
                         <div class="cyber-divider"></div>
-                        <p>Crafting intuitive user journeys, component-driven design systems, wireframes, and high-fidelity interactive prototypes in Figma, bridging seamless UX with frontend engineering rigor.</p>
+                        <p>Crafting intuitive user journeys, component-driven design systems, wireframes, and
+                            high-fidelity interactive prototypes in Figma, bridging seamless UX with frontend
+                            engineering rigor.</p>
                     </div>
                     <div class="service-tags">
                         <span class="tech-tag">Figma</span>
@@ -372,7 +394,9 @@
                         </div>
                         <h3>Algorithm Design & Problem Solving</h3>
                         <div class="cyber-divider"></div>
-                        <p>Applying algorithmic problem solving, optimized data structures, computational logic, and clean code principles to build efficient software and lead competitive hackathon sprints.</p>
+                        <p>Applying algorithmic problem solving, optimized data structures, computational logic, and
+                            clean code principles to build efficient software and lead competitive hackathon sprints.
+                        </p>
                     </div>
                     <div class="service-tags">
                         <span class="tech-tag">Data Structures</span>
@@ -388,9 +412,10 @@
         <!-- SKILLS SECTION -->
         <section class="skills" id="skills">
             <div class="heading-container reveal-on-scroll">
-                <span class="section-tag"><i class="fas fa-layer-group"></i> Technical Arsenal</span>
-                <h2 class="heading">Technical <span class="omni-gradient-text">Proficiencies</span></h2>
-                <p class="sub-heading">Specialized software engineering capabilities, modern frameworks, and production tools rotating across core architectural domains.</p>
+                <span class="section-tag"><i class="fas fa-layer-group"></i> Technical Hologram Array</span>
+                <h2 class="heading">Skill <span class="omni-gradient-text"> Matrix</span></h2>
+                <p class="sub-heading">Interactive 3D holographic projection of software engineering capabilities,
+                    revolving smoothly in circular orbit.</p>
             </div>
 
             <!-- Continuous Live Skills Marquee Ticker -->
@@ -402,125 +427,164 @@
                 </div>
                 <div class="ticker-scroll-window">
                     <div class="ticker-scroll-content">
-                        <span class="ticker-pill"><i class="fa-brands fa-react" style="color: #61DAFB;"></i> React.js</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-code" style="color: #3178C6;"></i> TypeScript</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-bolt" style="color: #ffffff;"></i> Next.js</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-node-js" style="color: #68A063;"></i> Node.js</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-python" style="color: #3776AB;"></i> Python</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-docker" style="color: #2496ED;"></i> Docker</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-database" style="color: #336791;"></i> PostgreSQL</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-memory" style="color: #DC382D;"></i> Redis</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-network-wired" style="color: #00ff66;"></i> RESTful APIs</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-git-alt" style="color: #F05032;"></i> Git & GitHub</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-linux" style="color: #FCC624;"></i> Linux</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-css3-alt" style="color: #38BDF8;"></i> Tailwind CSS</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-microchip" style="color: #5dff2e;"></i> Data Structures & Algorithms</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-infinity" style="color: #2088FF;"></i> CI/CD Pipelines</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-figma" style="color: #F24E1E;"></i> Figma</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-paper-plane" style="color: #FF6C37;"></i> Postman</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-shield-halved" style="color: #5dff2e;"></i> JWT & Auth</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-java" style="color: #f89820;"></i> Java & JavaFX</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-react" style="color: #61DAFB;"></i>
+                            React.js</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-code" style="color: #3178C6;"></i>
+                            TypeScript</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-bolt" style="color: #ffffff;"></i>
+                            Next.js</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-node-js" style="color: #68A063;"></i>
+                            Node.js</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-python" style="color: #3776AB;"></i>
+                            Python</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-docker" style="color: #2496ED;"></i>
+                            Docker</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-database" style="color: #336791;"></i>
+                            PostgreSQL</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-memory" style="color: #DC382D;"></i>
+                            Redis</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-network-wired" style="color: #00ff66;"></i>
+                            RESTful APIs</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-git-alt" style="color: #F05032;"></i> Git &
+                            GitHub</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-linux" style="color: #FCC624;"></i>
+                            Linux</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-css3-alt" style="color: #38BDF8;"></i> Tailwind
+                            CSS</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-microchip" style="color: #5dff2e;"></i> Data
+                            Structures & Algorithms</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-infinity" style="color: #2088FF;"></i> CI/CD
+                            Pipelines</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-figma" style="color: #F24E1E;"></i>
+                            Figma</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-paper-plane" style="color: #FF6C37;"></i>
+                            Postman</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-shield-halved" style="color: #5dff2e;"></i> JWT
+                            & Auth</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-java" style="color: #f89820;"></i> Java &
+                            JavaFX</span>
                     </div>
                     <!-- Duplicate for infinite seamless scroll -->
                     <div class="ticker-scroll-content" aria-hidden="true">
-                        <span class="ticker-pill"><i class="fa-brands fa-react" style="color: #61DAFB;"></i> React.js</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-code" style="color: #3178C6;"></i> TypeScript</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-bolt" style="color: #ffffff;"></i> Next.js</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-node-js" style="color: #68A063;"></i> Node.js</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-python" style="color: #3776AB;"></i> Python</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-docker" style="color: #2496ED;"></i> Docker</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-database" style="color: #336791;"></i> PostgreSQL</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-memory" style="color: #DC382D;"></i> Redis</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-network-wired" style="color: #00ff66;"></i> RESTful APIs</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-git-alt" style="color: #F05032;"></i> Git & GitHub</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-linux" style="color: #FCC624;"></i> Linux</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-css3-alt" style="color: #38BDF8;"></i> Tailwind CSS</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-microchip" style="color: #5dff2e;"></i> Data Structures & Algorithms</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-infinity" style="color: #2088FF;"></i> CI/CD Pipelines</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-figma" style="color: #F24E1E;"></i> Figma</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-paper-plane" style="color: #FF6C37;"></i> Postman</span>
-                        <span class="ticker-pill"><i class="fa-solid fa-shield-halved" style="color: #5dff2e;"></i> JWT & Auth</span>
-                        <span class="ticker-pill"><i class="fa-brands fa-java" style="color: #f89820;"></i> Java & JavaFX</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-react" style="color: #61DAFB;"></i>
+                            React.js</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-code" style="color: #3178C6;"></i>
+                            TypeScript</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-bolt" style="color: #ffffff;"></i>
+                            Next.js</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-node-js" style="color: #68A063;"></i>
+                            Node.js</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-python" style="color: #3776AB;"></i>
+                            Python</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-docker" style="color: #2496ED;"></i>
+                            Docker</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-database" style="color: #336791;"></i>
+                            PostgreSQL</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-memory" style="color: #DC382D;"></i>
+                            Redis</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-network-wired" style="color: #00ff66;"></i>
+                            RESTful APIs</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-git-alt" style="color: #F05032;"></i> Git &
+                            GitHub</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-linux" style="color: #FCC624;"></i>
+                            Linux</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-css3-alt" style="color: #38BDF8;"></i> Tailwind
+                            CSS</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-microchip" style="color: #5dff2e;"></i> Data
+                            Structures & Algorithms</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-infinity" style="color: #2088FF;"></i> CI/CD
+                            Pipelines</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-figma" style="color: #F24E1E;"></i>
+                            Figma</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-paper-plane" style="color: #FF6C37;"></i>
+                            Postman</span>
+                        <span class="ticker-pill"><i class="fa-solid fa-shield-halved" style="color: #5dff2e;"></i> JWT
+                            & Auth</span>
+                        <span class="ticker-pill"><i class="fa-brands fa-java" style="color: #f89820;"></i> Java &
+                            JavaFX</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Single Skill Domain Continuous Rotator Showcase -->
-            <div class="skills-rotator-module reveal-on-scroll" id="skillsRotatorModule">
-                <!-- Top Telemetry & Control Bar -->
-                <div class="skills-rotator-hud">
-                    <div class="hud-left-meta">
-                        <span class="hud-blip-pulse"></span>
-                        <span class="hud-meta-label">DOMAIN SEQUENCE:</span>
-                        <span id="skillDomainCounter" class="hud-meta-counter">01 / 06</span>
-                        <span class="hud-mode-pill" id="rotatorModePill"><i class="fas fa-arrows-rotate fa-spin-pulse"></i> AUTO-ROTATING</span>
+            <!-- 3D Circular Holographic Skills Carousel -->
+            <div class="skills-hologram-stage-wrap reveal-on-scroll" id="skillsHologramStage">
+                <!-- Top Telemetry & Controls Bar -->
+                <div class="hologram-hud-header">
+                    <div class="hologram-status-pod">
+                        <span class="hologram-blip"></span>
+                        <span class="hologram-status-label">HOLOGRAM ARRAY:</span>
+                        <span class="hologram-index-readout" id="hologramIndexReadout">NODE 01 / 08</span>
+                        <span class="hologram-mode-badge" id="hologramModeBadge"><i
+                                class="fas fa-arrows-spin fa-spin"></i> 3D ORBIT ACTIVE</span>
                     </div>
 
-                    <!-- Domain Selector Tabs -->
-                    <div class="skills-domain-tabs" id="skillsDomainTabs" role="tablist">
-                        <button class="domain-tab-btn active" data-index="0" role="tab" aria-selected="true">
-                            <span class="tab-index">01</span>
-                            <span class="tab-name">Frontend</span>
-                        </button>
-                        <button class="domain-tab-btn" data-index="1" role="tab" aria-selected="false">
-                            <span class="tab-index">02</span>
-                            <span class="tab-name">Backend</span>
-                        </button>
-                        <button class="domain-tab-btn" data-index="2" role="tab" aria-selected="false">
-                            <span class="tab-index">03</span>
-                            <span class="tab-name">Database</span>
-                        </button>
-                        <button class="domain-tab-btn" data-index="3" role="tab" aria-selected="false">
-                            <span class="tab-index">04</span>
-                            <span class="tab-name">DevOps & Cloud</span>
-                        </button>
-                        <button class="domain-tab-btn" data-index="4" role="tab" aria-selected="false">
-                            <span class="tab-index">05</span>
-                            <span class="tab-name">CS & Algorithms</span>
-                        </button>
-                        <button class="domain-tab-btn" data-index="5" role="tab" aria-selected="false">
-                            <span class="tab-index">06</span>
-                            <span class="tab-name">Tools & Workflow</span>
-                        </button>
-                    </div>
-
-                    <!-- Left / Right Nav Arrows -->
-                    <div class="skills-nav-controls">
-                        <button class="skills-nav-btn" id="prevSkillDomainBtn" aria-label="Previous Skill Domain" title="Previous Domain">
+                    <!-- Manual Navigation & Toggle Controls -->
+                    <div class="hologram-hud-controls">
+                        <button class="hologram-nav-arrow" id="holoPrevBtn" aria-label="Rotate Clockwise"
+                            title="Rotate Left">
                             <i class="fas fa-chevron-left"></i>
                         </button>
-                        <button class="skills-nav-btn" id="nextSkillDomainBtn" aria-label="Next Skill Domain" title="Next Domain">
+                        <button class="hologram-toggle-spin-btn" id="holoSpinToggleBtn"
+                            aria-label="Pause or Resume Auto Spin" title="Toggle Auto-Spin">
+                            <i class="fas fa-pause" id="holoSpinIcon"></i>
+                            <span id="holoSpinText">PAUSE ORBIT</span>
+                        </button>
+                        <button class="hologram-nav-arrow" id="holoNextBtn" aria-label="Rotate Counter-Clockwise"
+                            title="Rotate Right">
                             <i class="fas fa-chevron-right"></i>
                         </button>
                     </div>
                 </div>
 
-                <!-- Continuous Rotation Progress Line -->
-                <div class="skills-progress-track">
-                    <div class="skills-progress-bar" id="skillsProgressBar"></div>
-                </div>
+                <!-- 3D Holographic Chamber with Light Beam Cone -->
+                <div class="hologram-chamber" id="hologramChamber">
+                    <!-- Conical Hologram Light Rays & Upward Energy Beam -->
+                    <div class="hologram-beam-cone" aria-hidden="true"></div>
+                    <div class="hologram-scanline-grid" aria-hidden="true"></div>
+                    <div class="hologram-rings-emitter" aria-hidden="true">
+                        <div class="emitter-ring ring-1"></div>
+                        <div class="emitter-ring ring-2"></div>
+                        <div class="emitter-ring ring-3"></div>
+                    </div>
 
-                <!-- Single Active Skill Domain Card Stage -->
-                <div class="skills-stage-container" id="skillsStageContainer">
-                    <div class="stage-laser-scanner" aria-hidden="true"></div>
-                    <div class="skills-active-card-content" id="skillsActiveCardContent">
-                        <!-- Content rendered dynamically with smooth transition via script.js -->
+                    <!-- 3D Perspective Scene Container -->
+                    <div class="hologram-3d-scene" id="hologramScene">
+                        <div class="hologram-carousel-ring" id="hologramCarouselRing">
+                            <!-- 8 3D Holographic Cards injected and rendered dynamically by script.js -->
+                        </div>
+                    </div>
+
+                    <!-- Dial Projector Base at bottom -->
+                    <div class="hologram-dial-base" id="hologramDialBase">
+                        <div class="dial-outer-bezel">
+                            <div class="dial-notches"></div>
+                            <div class="dial-core-lens">
+                                <div class="core-hourglass-symbol">
+                                    <span class="hourglass-tri top"></span>
+                                    <span class="hourglass-tri bottom"></span>
+                                    <div class="core-green-flash"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dial-glow-aura"></div>
+                        <div class="dial-projection-flare"></div>
                     </div>
                 </div>
 
-                <!-- Rotator Footer Telemetry -->
-                <div class="skills-rotator-footer">
-                    <div class="footer-hint">
-                        <i class="fas fa-mouse-pointer"></i>
-                        <span>Hover over module to pause rotation &bull; Click tabs or arrows to inspect directly</span>
+                <!-- Focused Holographic Skill Telemetry Card (Expanded Details) -->
+                <div class="hologram-focused-telemetry" id="hologramFocusedTelemetry">
+                    <!-- Populated dynamically via JS when spinning or selecting an item -->
+                </div>
+
+                <!-- Hologram Chamber Footer -->
+                <div class="hologram-footer-bar">
+                    <div class="footer-telemetry-text">
+                        <i class="fas fa-hand-pointer"></i>
+                        <span>Drag horizontally to spin 3D cylinder &bull; Click any hologram node to focus &bull; Hover
+                            to pause</span>
                     </div>
-                    <div class="footer-indicators" id="skillsIndicatorDots">
-                        <span class="indicator-dot active" data-index="0" title="Domain 01: Frontend"></span>
-                        <span class="indicator-dot" data-index="1" title="Domain 02: Backend"></span>
-                        <span class="indicator-dot" data-index="2" title="Domain 03: Database"></span>
-                        <span class="indicator-dot" data-index="3" title="Domain 04: DevOps & Cloud"></span>
-                        <span class="indicator-dot" data-index="4" title="Domain 05: CS & Algorithms"></span>
-                        <span class="indicator-dot" data-index="5" title="Domain 06: Tools & Workflow"></span>
+                    <div class="hologram-pips-selector" id="hologramPipsSelector">
+                        <!-- 8 interactive dial pips -->
                     </div>
                 </div>
             </div>
@@ -531,12 +595,14 @@
             <div class="heading-container reveal-on-scroll">
                 <span class="section-tag"><i class="fas fa-folder-open"></i> Portfolio Showcase</span>
                 <h2 class="heading">Featured <span class="omni-gradient-text">Projects</span></h2>
-                <p class="sub-heading">Explore my interactive projects, system architectures, roles, and verified code implementations.</p>
+                <p class="sub-heading">Explore my interactive projects, system architectures, roles, and verified code
+                    implementations.</p>
             </div>
 
             <!-- Dial Control Bar -->
             <div class="omni-showcase-controls reveal-on-scroll">
-                <button class="omni-nav-arrow" id="prevProjectBtn" aria-label="Previous Project" title="Previous Project">
+                <button class="omni-nav-arrow" id="prevProjectBtn" aria-label="Previous Project"
+                    title="Previous Project">
                     <i class="fas fa-chevron-left"></i>
                 </button>
 
@@ -582,39 +648,26 @@
 
             <!-- Omnitrix Project Showcase Main Viewport -->
             <div class="omni-showcase-viewport reveal-on-scroll" id="omniShowcaseViewport">
-                <!-- LEFT COLUMN: THE WATCH DIAL -->
+                <!-- LEFT COLUMN: THE ORIGINAL OMNITRIX WATCH DIAL -->
                 <div class="omni-watch-stage">
-                    <div class="omni-watch-housing" id="omniWatchHousing">
-                        <!-- Outer Watch Bezel with Notches -->
-                        <div class="watch-bezel-outer">
-                            <div class="watch-prong prong-t"></div>
-                            <div class="watch-prong prong-b"></div>
-                            <div class="watch-prong prong-l"></div>
-                            <div class="watch-prong prong-r"></div>
-                            
-                            <!-- Glowing Green Bezel Indicators -->
-                            <div class="bezel-pip pip-tl"></div>
-                            <div class="bezel-pip pip-br"></div>
+                    <div class="omni-watch-device" id="omniWatchHousing">
+                        <!-- Outer Ambient Glow Aura -->
+                        <div class="watch-aura-glow" aria-hidden="true"></div>
+
+                        <!-- Real Original Ben 10 Omnitrix Watch Face Image (Rotates on project cycle) -->
+                        <div class="omni-watch-img-wrap" id="watchDialRing">
+                            <img src="assets/omnitrix_watch_original.png" alt="Original Ben 10 Omnitrix Watch" class="omni-watch-real-img" id="omniWatchRealImg">
                         </div>
 
-                        <!-- Mid Dial with Rotating Ticks -->
-                        <div class="watch-dial-ring" id="watchDialRing">
-                            <div class="dial-notch notch-1"></div>
-                            <div class="dial-notch notch-2"></div>
-                            <div class="dial-notch notch-3"></div>
-                            <div class="dial-notch notch-4"></div>
-                        </div>
-
-                        <!-- Center Glass Core with Glowing Neon Green Diamond Faceplate -->
-                        <div class="watch-core-glass">
-                            <div class="watch-diamond-face" id="watchDiamondFace">
-                                <!-- Project Glyph Container (Rotated upright) -->
-                                <div class="watch-glyph-container" id="watchGlyphContainer">
-                                    <!-- Injected dynamically via script.js -->
-                                </div>
+                        <!-- Center Active Holographic Lens Overlay -->
+                        <div class="watch-holo-lens-core" id="watchDiamondFace">
+                            <div class="watch-glyph-container" id="watchGlyphContainer">
+                                <!-- Injected dynamically via script.js -->
                             </div>
-                            <div class="watch-glass-glare"></div>
                         </div>
+
+                        <!-- Outer Glass Glare Effect -->
+                        <div class="watch-lens-glare" aria-hidden="true"></div>
                     </div>
 
                     <!-- Watch Telemetry & Interactive Cue -->
@@ -634,7 +687,8 @@
                     <div class="dossier-card" id="dossierCard">
                         <!-- Dossier Header -->
                         <div class="dossier-header">
-                            <div class="dossier-meta-badge" id="dossierMetaBadge">PROJECT 01 // CAPGEMINI HACKATHON</div>
+                            <div class="dossier-meta-badge" id="dossierMetaBadge">PROJECT 01 // CAPGEMINI HACKATHON
+                            </div>
                             <div class="dossier-status-badge" id="dossierStatusBadge">
                                 <span class="badge-dot"></span> <span id="dossierStatusText">CAPGEMINI HACKATHON</span>
                             </div>
@@ -651,22 +705,27 @@
                             </div>
                             <div class="spec-cell">
                                 <span class="spec-label">DOMAIN / FIELD</span>
-                                <span class="spec-value" id="dossierDomain">Environmental & Social Sustainability AI</span>
+                                <span class="spec-value" id="dossierDomain">Environmental & Social Sustainability
+                                    AI</span>
                             </div>
                             <div class="spec-cell">
                                 <span class="spec-label">CORE ARCHITECTURE</span>
-                                <span class="spec-value" id="dossierArch">Python, AI/ML Analytics & Asynchronous Engine</span>
+                                <span class="spec-value" id="dossierArch">Python, AI/ML Analytics & Asynchronous
+                                    Engine</span>
                             </div>
                         </div>
 
                         <!-- Description -->
                         <p class="dossier-description" id="dossierDesc">
-                            An intelligent sustainability platform engineered for Capgemini's Tech 4 Positive Future Hackathon. Harnesses Python-based analytics and data models to drive measurable positive social and environmental impact.
+                            An intelligent sustainability platform engineered for Capgemini's Tech 4 Positive Future
+                            Hackathon. Harnesses Python-based analytics and data models to drive measurable positive
+                            social and environmental impact.
                         </p>
 
                         <!-- Engineering Performance Matrix -->
                         <div class="dossier-matrix">
-                            <h4 class="matrix-heading"><i class="fas fa-chart-simple"></i> Engineering Performance Matrix</h4>
+                            <h4 class="matrix-heading"><i class="fas fa-chart-simple"></i> Engineering Performance
+                                Matrix</h4>
                             <div class="matrix-bars-grid" id="dossierMatrix">
                                 <!-- Populated dynamically -->
                             </div>
@@ -674,7 +733,8 @@
 
                         <!-- Key Deliverables -->
                         <div class="dossier-highlights">
-                            <h4 class="highlights-heading"><i class="fas fa-check-double"></i> Key Features & Deliverables</h4>
+                            <h4 class="highlights-heading"><i class="fas fa-check-double"></i> Key Features &
+                                Deliverables</h4>
                             <ul class="highlights-list" id="dossierHighlights">
                                 <!-- Populated dynamically -->
                             </ul>
@@ -687,7 +747,8 @@
 
                         <!-- Actions -->
                         <div class="dossier-actions">
-                            <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer" class="btn btn-primary dossier-btn" id="dossierCodeBtn">
+                            <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-primary dossier-btn" id="dossierCodeBtn">
                                 <i class="fa-brands fa-github"></i> View Source Code
                             </a>
                             <a href="#contact" class="btn btn-outline dossier-btn" id="dossierDemoBtn">
@@ -704,7 +765,8 @@
             <div class="heading-container reveal-on-scroll">
                 <span class="section-tag"><i class="fas fa-briefcase"></i> Professional Journey</span>
                 <h2 class="heading">Work <span class="omni-gradient-text">Experience</span></h2>
-                <p class="sub-heading">Hands-on industry experience, technical leadership, and collaborative development across real-world applications.</p>
+                <p class="sub-heading">Hands-on industry experience, technical leadership, and collaborative development
+                    across real-world applications.</p>
             </div>
 
             <div class="timeline-wrapper">
@@ -722,7 +784,9 @@
                             <i class="fas fa-building"></i> Future Interns
                         </div>
                         <p class="timeline-desc">
-                            Spearheaded the development of dynamic and responsive web applications. Integrated RESTful APIs, optimized front-end performance, collaborated on database schemas, and ensured cross-browser consistency across client deliverables.
+                            Spearheaded the development of dynamic and responsive web applications. Integrated RESTful
+                            APIs, optimized front-end performance, collaborated on database schemas, and ensured
+                            cross-browser consistency across client deliverables.
                         </p>
                     </div>
                 </div>
@@ -739,7 +803,9 @@
                             <i class="fas fa-users-gear"></i> Smart Healthcare Hackathon
                         </div>
                         <p class="timeline-desc">
-                            Led a multidisciplinary 5-member team through a 24-hour sprint to conceptualize, design, and code a comprehensive healthcare interface. Managed Git workflows, task delegation, and technical presentation, successfully delivering a working product.
+                            Led a multidisciplinary 5-member team through a 24-hour sprint to conceptualize, design, and
+                            code a comprehensive healthcare interface. Managed Git workflows, task delegation, and
+                            technical presentation, successfully delivering a working product.
                         </p>
                     </div>
                 </div>
@@ -756,7 +822,9 @@
                             <i class="fas fa-lightbulb"></i> Computer Science Department
                         </div>
                         <p class="timeline-desc">
-                            Directed project groups in developing scalable systems including the JavaFX Hospital Management System and interactive software tools. Mentored peers on frontend frameworks, debugging, and database connectivity.
+                            Directed project groups in developing scalable systems including the JavaFX Hospital
+                            Management System and interactive software tools. Mentored peers on frontend frameworks,
+                            debugging, and database connectivity.
                         </p>
                     </div>
                 </div>
@@ -768,7 +836,8 @@
             <div class="heading-container reveal-on-scroll">
                 <span class="section-tag"><i class="fas fa-graduation-cap"></i> Academic Background</span>
                 <h2 class="heading">Education <span class="omni-gradient-text">History</span></h2>
-                <p class="sub-heading">Academic foundation cultivating technical discipline, algorithmic thinking, and computer science principles.</p>
+                <p class="sub-heading">Academic foundation cultivating technical discipline, algorithmic thinking, and
+                    computer science principles.</p>
             </div>
 
             <div class="timeline-wrapper">
@@ -786,7 +855,9 @@
                             <i class="fas fa-university"></i> Agni College of Technology
                         </div>
                         <p class="timeline-desc">
-                            Actively mastering full-stack software development, data structures & algorithms, object-oriented programming, database management systems, and modern web architectures. Participating in competitive coding and hackathons.
+                            Actively mastering full-stack software development, data structures & algorithms,
+                            object-oriented programming, database management systems, and modern web architectures.
+                            Participating in competitive coding and hackathons.
                         </p>
                     </div>
                 </div>
@@ -803,7 +874,8 @@
                             <i class="fas fa-school"></i> State Board
                         </div>
                         <p class="timeline-desc">
-                            Completed with a major in Computer Science, Mathematics, and Physical Sciences. Built foundational logic in programming languages and analytical problem solving.
+                            Completed with a major in Computer Science, Mathematics, and Physical Sciences. Built
+                            foundational logic in programming languages and analytical problem solving.
                         </p>
                     </div>
                 </div>
@@ -815,7 +887,8 @@
             <div class="heading-container reveal-on-scroll">
                 <span class="section-tag"><i class="fas fa-envelope"></i> Get In Touch</span>
                 <h2 class="heading">Contact <span class="omni-gradient-text">Me</span></h2>
-                <p class="sub-heading">Have an opportunity, project collaboration, or question? Feel free to reach out directly.</p>
+                <p class="sub-heading">Have an opportunity, project collaboration, or question? Feel free to reach out
+                    directly.</p>
             </div>
 
             <div class="contact-container reveal-on-scroll">
@@ -831,7 +904,8 @@
                         </div>
                     </a>
 
-                    <a href="https://www.linkedin.com/in/sakthi-s-37b8b4313" target="_blank" rel="noopener noreferrer" class="contact-card-item">
+                    <a href="https://www.linkedin.com/in/sakthi-s-37b8b4313" target="_blank" rel="noopener noreferrer"
+                        class="contact-card-item">
                         <div class="icon-box">
                             <i class="fa-brands fa-linkedin-in"></i>
                         </div>
@@ -841,7 +915,8 @@
                         </div>
                     </a>
 
-                    <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer" class="contact-card-item">
+                    <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer"
+                        class="contact-card-item">
                         <div class="icon-box">
                             <i class="fa-brands fa-github"></i>
                         </div>
@@ -870,7 +945,8 @@
                                 <label for="userName" class="form-label">Your Name</label>
                                 <div class="form-input-wrapper">
                                     <i class="fas fa-user"></i>
-                                    <input type="text" id="userName" name="name" class="form-control" placeholder="Your Name" required>
+                                    <input type="text" id="userName" name="name" class="form-control"
+                                        placeholder="Your Name" required>
                                 </div>
                             </div>
 
@@ -878,7 +954,8 @@
                                 <label for="userEmail" class="form-label">Your Email</label>
                                 <div class="form-input-wrapper">
                                     <i class="fas fa-at"></i>
-                                    <input type="email" id="userEmail" name="email" class="form-control" placeholder="your.email@example.com" required>
+                                    <input type="email" id="userEmail" name="email" class="form-control"
+                                        placeholder="your.email@example.com" required>
                                 </div>
                             </div>
                         </div>
@@ -887,13 +964,15 @@
                             <label for="userSubject" class="form-label">Subject</label>
                             <div class="form-input-wrapper">
                                 <i class="fas fa-tag"></i>
-                                <input type="text" id="userSubject" name="subject" class="form-control" placeholder="Project Collaboration / Opportunity" required>
+                                <input type="text" id="userSubject" name="subject" class="form-control"
+                                    placeholder="Project Collaboration / Opportunity" required>
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label for="userMessage" class="form-label">Message</label>
-                            <textarea id="userMessage" name="message" class="form-control" rows="5" placeholder="Write your message or inquiry here..." required></textarea>
+                            <textarea id="userMessage" name="message" class="form-control" rows="5"
+                                placeholder="Write your message or inquiry here..." required></textarea>
                         </div>
 
                         <button type="submit" class="btn btn-primary submit-btn">
@@ -911,13 +990,16 @@
     <!-- FOOTER -->
     <footer>
         <div class="footer-text">
-            © 2026 <span>Sakthi S</span> • Full Stack Developer & UI/UX Engineer • Built with Modern Web Standards & Canvas VFX.
+            © 2026 <span>Sakthi S</span> • Full Stack Developer & UI/UX Engineer • Built with Modern Web Standards &
+            Canvas VFX.
         </div>
         <div class="footer-socials">
-            <a href="https://www.linkedin.com/in/sakthi-s-37b8b4313" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/sakthi-s-37b8b4313" target="_blank" rel="noopener noreferrer"
+                class="social-btn" aria-label="LinkedIn">
                 <i class="fa-brands fa-linkedin-in"></i>
             </a>
-            <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+            <a href="https://github.com/Kaul190905" target="_blank" rel="noopener noreferrer" class="social-btn"
+                aria-label="GitHub">
                 <i class="fa-brands fa-github"></i>
             </a>
             <a href="mailto:kaul190905@gmail.com" class="social-btn" aria-label="Email">
@@ -929,7 +1011,8 @@
     <!-- Back to Top Circular SVG Omnitrix Button -->
     <button class="back-to-top" id="backToTop" aria-label="Back to Top" title="Back to Top">
         <svg class="progress-ring" width="52" height="52">
-            <circle class="progress-ring-circle" stroke="var(--omni-green)" stroke-width="3" fill="transparent" r="20" cx="26" cy="26"/>
+            <circle class="progress-ring-circle" stroke="var(--omni-green)" stroke-width="3" fill="transparent" r="20"
+                cx="26" cy="26" />
         </svg>
         <i class="fas fa-arrow-up"></i>
     </button>
@@ -938,4 +1021,5 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>
