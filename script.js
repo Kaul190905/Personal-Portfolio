@@ -186,7 +186,7 @@ class MatrixRainEngine {
   }
 
   addRipple(cx, cy) {
-    if (this.ripples.length > 5) return;
+    if (this.ripples.length > 6) return;
     this.ripples.push({
       x: cx,
       y: cy,
@@ -194,6 +194,18 @@ class MatrixRainEngine {
       maxRadius: Math.max(this.canvas.width, this.canvas.height) * 0.45,
       speed: 13,
       alpha: 1.0
+    });
+  }
+
+  triggerScrollSurge(cx, cy) {
+    if (this.ripples.length > 6) return;
+    this.ripples.push({
+      x: cx,
+      y: cy,
+      radius: 14,
+      maxRadius: Math.max(this.canvas.width, this.canvas.height) * 0.35,
+      speed: 16,
+      alpha: 0.85
     });
   }
 
@@ -1521,17 +1533,135 @@ class OmnitrixPortfolio {
     }
   }
 
-  // --- Scroll Reveal Animations ---
+  // --- Scroll Reveal Animations (Matrix Digital Materialization & Decode) ---
   setupScrollAnimations() {
     const revealEls = document.querySelectorAll('.reveal-on-scroll');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const matrixGlyphs = 'ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈ0123456789<>/{}#*+';
+    let lastSurgeAt = 0;
+
+    // Assign stagger delays for siblings inside grid / timeline containers
+    const groupedParents = new Set();
+    revealEls.forEach(el => {
+      const parent = el.parentElement;
+      if (parent && !groupedParents.has(parent)) {
+        groupedParents.add(parent);
+        const siblings = Array.from(parent.children).filter(c => c.classList.contains('reveal-on-scroll'));
+        siblings.forEach((sib, idx) => {
+          sib.style.setProperty('--reveal-delay', `${Math.min(idx * 95, 380)}ms`);
+        });
+      }
+    });
+
+    const decodeMatrixElement = (rootEl) => {
+      if (prefersReducedMotion) return;
+      const targets = rootEl.matches('.heading-container')
+        ? rootEl.querySelectorAll('.section-tag, .heading')
+        : rootEl.querySelectorAll('.section-tag, .heading, h3, .service-badge, .timeline-title, .timeline-badge, .hero-script-greeting, .hero-headline-name, .hero-headline-role, .contact-card-item h4');
+
+      targets.forEach(target => {
+        if (target.dataset.matrixDecoded) return;
+        target.dataset.matrixDecoded = 'true';
+
+        // Collect all non-whitespace text nodes inside target without altering spans/icons
+        const textNodes = [];
+        const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && node.nodeValue.trim().length > 0) {
+            textNodes.push({ node, original: node.nodeValue });
+          }
+        }
+        if (textNodes.length === 0) return;
+
+        target.classList.add('matrix-decoding-text');
+        const duration = 560;
+        const startTime = performance.now();
+
+        const step = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+
+          textNodes.forEach(({ node: textNode, original }) => {
+            const len = original.length;
+            const resolvedCount = Math.floor(progress * len);
+            let output = '';
+
+            for (let i = 0; i < len; i++) {
+              const ch = original[i];
+              if (ch === ' ' || ch === '\n' || ch === '\t') {
+                output += ch;
+              } else if (i < resolvedCount || progress >= 1) {
+                output += ch;
+              } else {
+                output += matrixGlyphs.charAt(Math.floor(Math.random() * matrixGlyphs.length));
+              }
+            }
+            textNode.nodeValue = output;
+          });
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            textNodes.forEach(({ node: textNode, original }) => {
+              textNode.nodeValue = original;
+            });
+            target.classList.remove('matrix-decoding-text');
+          }
+        };
+
+        requestAnimationFrame(step);
+      });
+    };
+
+    const spawnRevealBeam = (el) => {
+      if (prefersReducedMotion) return;
+      const beamHost = el.classList.contains('timeline-item')
+        ? el.querySelector('.timeline-content')
+        : (el.classList.contains('contact-container')
+          ? el.querySelector('.contact-form-panel')
+          : (el.matches('.service-card, .skills-hologram-stage-wrap, .omni-showcase-viewport') ? el : null));
+
+      if (!beamHost) return;
+      const prevPosition = getComputedStyle(beamHost).position;
+      if (prevPosition === 'static') {
+        beamHost.style.position = 'relative';
+      }
+
+      const beam = document.createElement('div');
+      beam.className = 'matrix-reveal-beam';
+      beam.setAttribute('aria-hidden', 'true');
+      beamHost.appendChild(beam);
+
+      setTimeout(() => {
+        beam.remove();
+      }, 850);
+    };
+
+    const triggerReveal = (el) => {
+      if (el.classList.contains('revealed')) return;
+      el.classList.add('revealed');
+      spawnRevealBeam(el);
+      decodeMatrixElement(el);
+
+      // Pulse Matrix rain background on scroll reveal
+      const now = performance.now();
+      if (this.vfx && typeof this.vfx.triggerScrollSurge === 'function' && now - lastSurgeAt > 260) {
+        lastSurgeAt = now;
+        const rect = el.getBoundingClientRect();
+        const cx = Math.max(80, Math.min(window.innerWidth - 80, rect.left + rect.width / 2));
+        const cy = Math.max(80, Math.min(window.innerHeight - 80, rect.top + Math.min(rect.height / 2, 120)));
+        this.vfx.triggerScrollSurge(cx, cy);
+      }
+    };
+
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('revealed');
-          observer.unobserve(e.target);
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          triggerReveal(entry.target);
+          observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
     revealEls.forEach(el => observer.observe(el));
   }

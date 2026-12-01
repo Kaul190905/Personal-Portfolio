@@ -2850,6 +2850,8 @@ section {
 }
 
 .timeline-content {
+  position: relative;
+  overflow: hidden;
   background: var(--glass-card);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
@@ -2977,6 +2979,8 @@ section {
 
 /* Form Styles */
 .contact-form-panel {
+  position: relative;
+  overflow: hidden;
   background: var(--glass-card);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
@@ -3151,17 +3155,101 @@ footer {
 }
 
 /* ==========================================================================
-   SCROLL REVEAL ANIMATIONS
+   SCROLL REVEAL ANIMATIONS (MATRIX DIGITAL MATERIALIZATION)
    ========================================================================== */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(-22px) scale(0.985);
+  clip-path: inset(0 0 100% 0);
+  filter: brightness(1.8) saturate(1.5) blur(3px);
+  will-change: opacity, transform, clip-path, filter;
 }
 
 .reveal-on-scroll.revealed {
-  opacity: 1;
-  transform: translateY(0);
+  animation: matrixCascadeReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes matrixCascadeReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.985);
+    clip-path: inset(0 0 100% 0);
+    filter: brightness(2.2) saturate(1.7) blur(4px);
+  }
+  40% {
+    opacity: 0.92;
+    transform: translateY(3px) scale(1);
+    clip-path: inset(0 0 22% 0);
+    filter: brightness(1.35) drop-shadow(0 0 16px rgba(0, 255, 102, 0.45)) blur(1px);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0 0 0% 0);
+    filter: brightness(1.08) drop-shadow(0 0 8px rgba(0, 255, 102, 0.18)) blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: none;
+    filter: none;
+  }
+}
+
+/* Matrix Scan Beam sweeping across newly materialized blocks */
+.matrix-reveal-beam {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 4.5rem;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 255, 102, 0.08) 55%,
+    rgba(93, 255, 46, 0.35) 95%,
+    #eaffea 100%
+  );
+  border-bottom: 2px solid #00ff66;
+  box-shadow: 0 4px 18px rgba(0, 255, 102, 0.65);
+  pointer-events: none;
+  z-index: 40;
+  animation: matrixBeamSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes matrixBeamSweep {
+  0% {
+    top: -10%;
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 102%;
+    opacity: 0;
+  }
+}
+
+/* Subtle phosphor text highlight while Matrix characters decode */
+.matrix-decoding-text {
+  text-shadow: 0 0 10px rgba(0, 255, 102, 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    clip-path: none;
+    filter: none;
+    transform: none;
+    transition: opacity 0.3s ease;
+  }
+  .reveal-on-scroll.revealed {
+    animation: none;
+    opacity: 1;
+  }
+  .matrix-reveal-beam {
+    display: none;
+  }
 }
 
 /* ==========================================================================
