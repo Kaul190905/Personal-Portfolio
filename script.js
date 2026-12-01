@@ -1756,25 +1756,117 @@ class OmnitrixPortfolio {
     const form = document.getElementById('contactForm');
     if (!form) return;
 
-    form.addEventListener('submit', (e) => {
+    const recipientEmail = 'kaul190905@gmail.com';
+    const endpoint = `https://formsubmit.co/ajax/${recipientEmail}`;
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const btn = form.querySelector('.submit-btn');
       const feedback = document.getElementById('formFeedback');
       const originalText = btn.innerHTML;
 
-      this.audio.playActivate();
-      this.triggerFlash();
+      const name = (document.getElementById('userName')?.value || '').trim();
+      const email = (document.getElementById('userEmail')?.value || '').trim();
+      const subject = (document.getElementById('userSubject')?.value || '').trim();
+      const message = (document.getElementById('userMessage')?.value || '').trim();
 
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!name || !emailPattern.test(email) || !subject || message.length < 5) {
+        if (feedback) {
+          feedback.textContent = 'Please enter your name, a valid email, a subject, and a message (at least 5 characters).';
+          feedback.className = 'form-feedback error';
+        }
+        return;
+      }
+
+      this.audio.playDialClick();
       btn.disabled = true;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> SENDING MESSAGE...';
+      if (feedback) {
+        feedback.textContent = '';
+        feedback.className = 'form-feedback';
+      }
 
-      setTimeout(() => {
+      const showMailtoFallback = (reasonText) => {
+        const mailSubject = encodeURIComponent(`[Portfolio] ${subject}`);
+        const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+        const mailtoHref = `mailto:${recipientEmail}?subject=${mailSubject}&body=${mailBody}`;
+
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        btn.classList.remove('btn-success');
+
+        if (feedback) {
+          feedback.className = 'form-feedback warning';
+          feedback.innerHTML = '';
+
+          const msgSpan = document.createElement('span');
+          msgSpan.textContent = reasonText;
+          feedback.appendChild(msgSpan);
+
+          const actions = document.createElement('div');
+          actions.className = 'feedback-actions';
+
+          const mailLink = document.createElement('a');
+          mailLink.href = mailtoHref;
+          mailLink.className = 'feedback-action-btn';
+          mailLink.innerHTML = '<i class="fas fa-envelope-open-text"></i> Open Email App';
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'feedback-action-btn';
+          copyBtn.innerHTML = `<i class="fas fa-copy"></i> Copy ${recipientEmail}`;
+          copyBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(recipientEmail);
+              copyBtn.innerHTML = '<i class="fas fa-check"></i> Email Copied!';
+            } catch {
+              copyBtn.textContent = recipientEmail;
+            }
+          });
+
+          actions.appendChild(mailLink);
+          actions.appendChild(copyBtn);
+          feedback.appendChild(actions);
+        }
+      };
+
+      try {
+        if (window.location.protocol === 'file:') {
+          showMailtoFallback('Direct web delivery requires a web server. Use your email app or copy my address below:');
+          return;
+        }
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            _replyto: email,
+            _subject: `Portfolio Inquiry: ${subject}`,
+            subject,
+            message,
+            _template: 'table'
+          })
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.success === false || result.success === 'false') {
+          throw new Error(result.message || 'Submission service returned an error.');
+        }
+
+        this.audio.playActivate();
+        this.triggerFlash();
         btn.innerHTML = '<i class="fas fa-check-circle"></i> MESSAGE SENT!';
         btn.classList.add('btn-success');
 
         if (feedback) {
-          feedback.textContent = "Thank you! Your message has been sent successfully. I will get back to you soon.";
+          feedback.textContent = 'Thank you! Your message has been sent to kaul190905@gmail.com. I will get back to you soon.';
           feedback.className = 'form-feedback success';
         }
 
@@ -1788,8 +1880,10 @@ class OmnitrixPortfolio {
             feedback.className = 'form-feedback';
             feedback.textContent = '';
           }
-        }, 4500);
-      }, 1300);
+        }, 5000);
+      } catch (err) {
+        showMailtoFallback('Could not reach mail relay directly. Click below to send via your email app or copy my address:');
+      }
     });
   }
 
