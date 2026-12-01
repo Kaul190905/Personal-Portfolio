@@ -623,20 +623,20 @@ section {
   position: relative;
   min-height: 100vh;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   overflow: hidden;
-  padding: 12rem 6% 9rem;
+  padding: 18rem 6% 9rem;
 }
 
 /* Giant Background Typographic Element */
 .hero-giant-bg {
   position: absolute;
-  top: 10%;
+  top: 8.5rem;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-display);
-  font-size: 14.5vw;
+  font-size: clamp(9rem, 13.5vw, 19rem);
   font-weight: 900;
   letter-spacing: 0.2rem;
   text-transform: uppercase;
@@ -823,7 +823,7 @@ section {
   z-index: 2;
   width: 44rem;
   max-width: 100%;
-  height: 56rem;
+  height: min(55rem, 62vh);
   border: none;
   border-radius: 0;
   box-shadow: none;
