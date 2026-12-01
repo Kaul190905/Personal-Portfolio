@@ -13,11 +13,12 @@
  */
 
 // ============================================================================
-// OMNITRIX AUDIO SYNTHESIZER (Pure Web Audio API - Zero External Audio Files)
+// CLASSIC BEN 10 OMNITRIX AUDIO SYNTHESIZER (Multi-Layered Web Audio API)
 // ============================================================================
 class OmnitrixAudioEngine {
   constructor() {
     this.ctx = null;
+    this.noiseBuffer = null;
     this.enabled = localStorage.getItem('omnitrix_audio_enabled') !== 'false';
   }
 
@@ -29,7 +30,17 @@ class OmnitrixAudioEngine {
       }
     }
     if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume();
+      this.ctx.resume().catch(() => {});
+    }
+    if (this.ctx && !this.noiseBuffer) {
+      const sampleRate = this.ctx.sampleRate;
+      const length = Math.floor(sampleRate * 0.5);
+      const buffer = this.ctx.createBuffer(1, length, sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      this.noiseBuffer = buffer;
     }
   }
 
@@ -37,12 +48,12 @@ class OmnitrixAudioEngine {
     this.enabled = !this.enabled;
     localStorage.setItem('omnitrix_audio_enabled', this.enabled ? 'true' : 'false');
     if (this.enabled) {
-      this.playDialClick();
+      this.playRecharge();
     }
     return this.enabled;
   }
 
-  // Mechanical Dial Click on bezel rotation or filter change
+  // Classic Omnitrix Bezel Turn / Hologram Selection Sound (Mechanical Ratchet + FM Sci-Fi Bleep)
   playDialClick() {
     if (!this.enabled) return;
     try {
@@ -50,33 +61,120 @@ class OmnitrixAudioEngine {
       if (!this.ctx) return;
       const t = this.ctx.currentTime;
 
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      const filter = this.ctx.createBiquadFilter();
+      // 1. Crisp metallic mechanical detent click
+      if (this.noiseBuffer) {
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = this.noiseBuffer;
+        const hp = this.ctx.createBiquadFilter();
+        hp.type = 'bandpass';
+        hp.frequency.setValueAtTime(2800, t);
+        hp.frequency.exponentialRampToValueAtTime(1100, t + 0.025);
+        hp.Q.setValueAtTime(3.2, t);
 
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(850, t);
-      osc.frequency.exponentialRampToValueAtTime(140, t + 0.045);
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.16, t);
+        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
 
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(1300, t);
-      filter.Q.setValueAtTime(3.5, t);
+        noise.connect(hp);
+        hp.connect(nGain);
+        nGain.connect(this.ctx.destination);
+        noise.start(t);
+        noise.stop(t + 0.03);
+      }
 
-      gain.gain.setValueAtTime(0.14, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      // 2. Signature Omnitrix dial-turn FM chirp (classic metallic digital bleep)
+      const carrier = this.ctx.createOscillator();
+      const mod = this.ctx.createOscillator();
+      const modGain = this.ctx.createGain();
+      const outGain = this.ctx.createGain();
 
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(this.ctx.destination);
+      carrier.type = 'sine';
+      carrier.frequency.setValueAtTime(1120, t + 0.008);
+      carrier.frequency.exponentialRampToValueAtTime(1720, t + 0.055);
+      carrier.frequency.exponentialRampToValueAtTime(1340, t + 0.095);
 
-      osc.start(t);
-      osc.stop(t + 0.05);
+      mod.type = 'triangle';
+      mod.frequency.setValueAtTime(480, t + 0.008);
+      modGain.gain.setValueAtTime(320, t + 0.008);
+      modGain.gain.exponentialRampToValueAtTime(18, t + 0.09);
+
+      outGain.gain.setValueAtTime(0.001, t);
+      outGain.gain.linearRampToValueAtTime(0.18, t + 0.018);
+      outGain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+
+      mod.connect(modGain);
+      modGain.connect(carrier.frequency);
+      carrier.connect(outGain);
+      outGain.connect(this.ctx.destination);
+
+      mod.start(t);
+      carrier.start(t);
+      mod.stop(t + 0.12);
+      carrier.stop(t + 0.12);
     } catch (e) {
-      // AudioContext not allowed before user gesture
+      // AudioContext blocked prior to user interaction
     }
   }
 
-  // Omnitrix Pop-up Activation sound
+  // Classic Omnitrix Core Pop-Up Latch Release Sound
+  playPopup() {
+    if (!this.enabled) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+
+      // 1. Pneumatic spring-latch release hiss
+      if (this.noiseBuffer) {
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = this.noiseBuffer;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(3600, t);
+        bp.frequency.exponentialRampToValueAtTime(1400, t + 0.12);
+        bp.Q.setValueAtTime(2.5, t);
+
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.2, t);
+        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+
+        noise.connect(bp);
+        bp.connect(nGain);
+        nGain.connect(this.ctx.destination);
+        noise.start(t);
+        noise.stop(t + 0.14);
+      }
+
+      // 2. Classic rising dual-harmonic chime
+      [520, 780].forEach((freq, idx) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = idx === 0 ? 'sawtooth' : 'sine';
+        osc.frequency.setValueAtTime(freq, t + 0.015);
+        osc.frequency.exponentialRampToValueAtTime(freq * 2, t + 0.22);
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1800, t);
+        filter.frequency.exponentialRampToValueAtTime(4200, t + 0.2);
+
+        gain.gain.setValueAtTime(0.001, t + 0.015);
+        gain.gain.linearRampToValueAtTime(idx === 0 ? 0.11 : 0.15, t + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(t + 0.015);
+        osc.stop(t + 0.3);
+      });
+    } catch (e) {
+      // Silently handle audio restriction
+    }
+  }
+
+  // Classic Omnitrix Slam & Green Transformation Energy Surge
   playActivate() {
     if (!this.enabled) return;
     try {
@@ -84,37 +182,114 @@ class OmnitrixAudioEngine {
       if (!this.ctx) return;
       const t = this.ctx.currentTime;
 
-      // Primary rising energetic tone
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(180, t);
-      osc.frequency.exponentialRampToValueAtTime(880, t + 0.22);
-      osc.frequency.exponentialRampToValueAtTime(1100, t + 0.38);
-
-      gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(0.25, t + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
-
-      // Sub-bass thump
+      // 1. Heavy mechanical watch slam impact + sub drop
       const subOsc = this.ctx.createOscillator();
       const subGain = this.ctx.createGain();
       subOsc.type = 'triangle';
-      subOsc.frequency.setValueAtTime(120, t);
-      subOsc.frequency.exponentialRampToValueAtTime(45, t + 0.3);
+      subOsc.frequency.setValueAtTime(165, t);
+      subOsc.frequency.exponentialRampToValueAtTime(36, t + 0.28);
 
-      subGain.gain.setValueAtTime(0.2, t);
-      subGain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      subGain.gain.setValueAtTime(0.32, t);
+      subGain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
 
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
       subOsc.connect(subGain);
       subGain.connect(this.ctx.destination);
-
-      osc.start(t);
       subOsc.start(t);
-      osc.stop(t + 0.5);
-      subOsc.stop(t + 0.35);
+      subOsc.stop(t + 0.34);
+
+      if (this.noiseBuffer) {
+        const impactNoise = this.ctx.createBufferSource();
+        impactNoise.buffer = this.noiseBuffer;
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(2200, t);
+        lp.frequency.exponentialRampToValueAtTime(240, t + 0.16);
+
+        const iGain = this.ctx.createGain();
+        iGain.gain.setValueAtTime(0.24, t);
+        iGain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+
+        impactNoise.connect(lp);
+        lp.connect(iGain);
+        iGain.connect(this.ctx.destination);
+        impactNoise.start(t);
+        impactNoise.stop(t + 0.2);
+      }
+
+      // 2. Iconic rising green energy transform chord
+      const masterFilter = this.ctx.createBiquadFilter();
+      masterFilter.type = 'lowpass';
+      masterFilter.frequency.setValueAtTime(420, t + 0.02);
+      masterFilter.frequency.exponentialRampToValueAtTime(4800, t + 0.42);
+      masterFilter.Q.setValueAtTime(4.5, t);
+      masterFilter.connect(this.ctx.destination);
+
+      const voices = [
+        { start: 220, end: 440, type: 'sawtooth', vol: 0.11 },
+        { start: 330, end: 660, type: 'sawtooth', vol: 0.09 },
+        { start: 554, end: 1108, type: 'sine', vol: 0.14 }
+      ];
+
+      voices.forEach(v => {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = v.type;
+        osc.frequency.setValueAtTime(v.start, t + 0.02);
+        osc.frequency.exponentialRampToValueAtTime(v.end, t + 0.45);
+
+        g.gain.setValueAtTime(0.001, t + 0.02);
+        g.gain.linearRampToValueAtTime(v.vol, t + 0.12);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.62);
+
+        osc.connect(g);
+        g.connect(masterFilter);
+        osc.start(t + 0.02);
+        osc.stop(t + 0.65);
+      });
+
+      // 3. Crystal energy tail shimmer
+      const shimmer = this.ctx.createOscillator();
+      const sGain = this.ctx.createGain();
+      shimmer.type = 'sine';
+      shimmer.frequency.setValueAtTime(1760, t + 0.14);
+      shimmer.frequency.exponentialRampToValueAtTime(2217, t + 0.65);
+      sGain.gain.setValueAtTime(0.001, t + 0.14);
+      sGain.gain.linearRampToValueAtTime(0.08, t + 0.24);
+      sGain.gain.exponentialRampToValueAtTime(0.001, t + 0.68);
+      shimmer.connect(sGain);
+      sGain.connect(this.ctx.destination);
+      shimmer.start(t + 0.14);
+      shimmer.stop(t + 0.7);
+    } catch (e) {
+      // Silently handle audio restriction
+    }
+  }
+
+  // Classic 3-Step Omnitrix Ready / Recharged Chime
+  playRecharge() {
+    if (!this.enabled) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      const notes = [660, 880, 1320];
+
+      notes.forEach((freq, idx) => {
+        const start = t + idx * 0.085;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.14, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.17);
+      });
     } catch (e) {
       // Silently handle audio restriction
     }
@@ -380,6 +555,15 @@ class OmnitrixPortfolio {
     if (audioBtn) audioBtn.addEventListener('click', handleToggle);
     if (dockAudioBtn) dockAudioBtn.addEventListener('click', handleToggle);
 
+    // Unlock Web Audio cleanly on first user gesture
+    const unlockAudio = () => {
+      if (this.audio.enabled) this.audio.init();
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+    };
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('keydown', unlockAudio, { passive: true });
+
     // Attach click audio triggers to interactive CTA buttons
     document.querySelectorAll('.btn-primary, .nav-resume-btn, .btn-view-work').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -388,8 +572,14 @@ class OmnitrixPortfolio {
       });
     });
 
+    // Omnitrix pop-up latch sound on logo & hologram dial base
+    const logoLink = document.querySelector('header .logo');
+    const holoDialBase = document.getElementById('hologramDialBase');
+    if (logoLink) logoLink.addEventListener('click', () => this.audio.playPopup());
+    if (holoDialBase) holoDialBase.addEventListener('click', () => this.audio.playPopup());
+
     // Dial click on navigation and filter clicks
-    document.querySelectorAll('nav a, .filter-btn, .mobile-nav a, .omni-pip, .omni-nav-arrow').forEach(el => {
+    document.querySelectorAll('nav a, .filter-btn, .mobile-nav a').forEach(el => {
       el.addEventListener('click', () => {
         this.audio.playDialClick();
       });
@@ -1265,7 +1455,7 @@ class OmnitrixPortfolio {
     const demoBtn = document.getElementById('dossierDemoBtn');
     const dossierCard = document.getElementById('dossierCard');
 
-    const renderProject = (idx, direction = 'next') => {
+    const renderProject = (idx, direction = 'next', silent = false) => {
       const p = projects[idx];
       if (!p) return;
 
@@ -1273,7 +1463,9 @@ class OmnitrixPortfolio {
       rotationAngle += (direction === 'prev' ? -90 : 90);
 
       // Audio feedback & flash
-      this.audio.playDialClick();
+      if (!silent) {
+        this.audio.playDialClick();
+      }
       if (diamondFace) {
         diamondFace.classList.add('flash');
         setTimeout(() => diamondFace.classList.remove('flash'), 300);
@@ -1362,8 +1554,19 @@ class OmnitrixPortfolio {
       }
     };
 
-    // Initial render
-    renderProject(0);
+    // Initial render (silent before user gesture)
+    renderProject(0, 'next', true);
+
+    // Clicking the Omnitrix Watch Dial slams/activates and cycles project
+    const watchHousing = document.getElementById('omniWatchHousing');
+    if (watchHousing) {
+      watchHousing.addEventListener('click', () => {
+        const nextIdx = (currentIndex + 1) % projects.length;
+        renderProject(nextIdx, 'next', true);
+        this.audio.playActivate();
+        this.triggerFlash();
+      });
+    }
 
     // Pip click listeners
     pips.forEach((pip, idx) => {
