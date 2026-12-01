@@ -1537,7 +1537,7 @@ class OmnitrixPortfolio {
   setupScrollAnimations() {
     const revealEls = document.querySelectorAll('.reveal-on-scroll');
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const matrixGlyphs = 'ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈ0123456789<>/{}#*+';
+    const matrixGlyphs = 'ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈ0123456789ABCDEF<>/{}#*';
     let lastSurgeAt = 0;
 
     // Assign stagger delays for siblings inside grid / timeline containers
@@ -1548,22 +1548,31 @@ class OmnitrixPortfolio {
         groupedParents.add(parent);
         const siblings = Array.from(parent.children).filter(c => c.classList.contains('reveal-on-scroll'));
         siblings.forEach((sib, idx) => {
-          sib.style.setProperty('--reveal-delay', `${Math.min(idx * 95, 380)}ms`);
+          sib.style.setProperty('--reveal-delay', `${Math.min(idx * 95, 360)}ms`);
         });
       }
     });
 
-    const decodeMatrixElement = (rootEl) => {
+    const decodeMatrixElement = (rootEl, delayMs = 0) => {
       if (prefersReducedMotion) return;
-      const targets = rootEl.matches('.heading-container')
-        ? rootEl.querySelectorAll('.section-tag, .heading')
-        : rootEl.querySelectorAll('.section-tag, .heading, h3, .service-badge, .timeline-title, .timeline-badge, .hero-script-greeting, .hero-headline-name, .hero-headline-role, .contact-card-item h4');
+      const selector = [
+        '.section-tag', '.heading', '.sub-heading',
+        '.hero-script-greeting', '.hero-headline-name', '.hero-headline-role', '.hero-summary-text',
+        '.metric-percentage', '.metric-headline', '.metric-subdetail',
+        '.service-card h3', '.service-card p', '.service-badge', '.tech-tag',
+        '.timeline-title', '.timeline-subtitle', '.timeline-desc', '.timeline-badge',
+        '.contact-card-item h4', '.contact-card-item p'
+      ].join(', ');
 
-      targets.forEach(target => {
+      const targets = rootEl.matches(selector)
+        ? [rootEl]
+        : Array.from(rootEl.querySelectorAll(selector));
+
+      targets.forEach((target, tIdx) => {
         if (target.dataset.matrixDecoded) return;
         target.dataset.matrixDecoded = 'true';
 
-        // Collect all non-whitespace text nodes inside target without altering spans/icons
+        // Collect all non-whitespace text nodes while preserving spans & icons
         const textNodes = [];
         const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null);
         let node;
@@ -1574,42 +1583,67 @@ class OmnitrixPortfolio {
         }
         if (textNodes.length === 0) return;
 
-        target.classList.add('matrix-decoding-text');
-        const duration = 560;
-        const startTime = performance.now();
-
-        const step = (now) => {
-          const progress = Math.min((now - startTime) / duration, 1);
-
-          textNodes.forEach(({ node: textNode, original }) => {
-            const len = original.length;
-            const resolvedCount = Math.floor(progress * len);
-            let output = '';
-
-            for (let i = 0; i < len; i++) {
-              const ch = original[i];
-              if (ch === ' ' || ch === '\n' || ch === '\t') {
-                output += ch;
-              } else if (i < resolvedCount || progress >= 1) {
-                output += ch;
-              } else {
-                output += matrixGlyphs.charAt(Math.floor(Math.random() * matrixGlyphs.length));
-              }
-            }
-            textNode.nodeValue = output;
-          });
-
-          if (progress < 1) {
-            requestAnimationFrame(step);
-          } else {
-            textNodes.forEach(({ node: textNode, original }) => {
-              textNode.nodeValue = original;
-            });
-            target.classList.remove('matrix-decoding-text');
+        // Immediately seed text as scrambled Matrix glyphs so words materialize from Matrix code
+        textNodes.forEach(({ node: textNode, original }) => {
+          let seeded = '';
+          for (let i = 0; i < original.length; i++) {
+            const ch = original[i];
+            seeded += (ch === ' ' || ch === '\n' || ch === '\t')
+              ? ch
+              : matrixGlyphs.charAt(Math.floor(Math.random() * matrixGlyphs.length));
           }
-        };
+          textNode.nodeValue = seeded;
+        });
 
-        requestAnimationFrame(step);
+        target.classList.add('matrix-decoding-text');
+        const totalChars = textNodes.reduce((sum, item) => sum + item.original.length, 0);
+        const duration = Math.min(580, Math.max(320, totalChars * 4));
+        const stagger = Math.min(delayMs, 120) + Math.min(tIdx * 18, 90);
+
+        setTimeout(() => {
+          let startTime = null;
+          let lastScrambleTick = 0;
+
+          const step = (now) => {
+            if (startTime === null) startTime = now;
+            const progress = Math.min((now - startTime) / duration, 1);
+            // Refresh unsolved Matrix glyphs every ~45ms so characters flicker like Matrix rain
+            const shouldFlicker = (now - lastScrambleTick) > 45;
+            if (shouldFlicker) lastScrambleTick = now;
+
+            textNodes.forEach(({ node: textNode, original }) => {
+              const len = original.length;
+              const resolvedCount = Math.floor(progress * len);
+              const current = textNode.nodeValue || original;
+              let output = '';
+
+              for (let i = 0; i < len; i++) {
+                const ch = original[i];
+                if (ch === ' ' || ch === '\n' || ch === '\t') {
+                  output += ch;
+                } else if (i < resolvedCount || progress >= 1) {
+                  output += ch;
+                } else if (shouldFlicker || !current[i]) {
+                  output += matrixGlyphs.charAt(Math.floor(Math.random() * matrixGlyphs.length));
+                } else {
+                  output += current[i];
+                }
+              }
+              textNode.nodeValue = output;
+            });
+
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              textNodes.forEach(({ node: textNode, original }) => {
+                textNode.nodeValue = original;
+              });
+              target.classList.remove('matrix-decoding-text');
+            }
+          };
+
+          requestAnimationFrame(step);
+        }, stagger);
       });
     };
 
@@ -1634,24 +1668,38 @@ class OmnitrixPortfolio {
 
       setTimeout(() => {
         beam.remove();
-      }, 850);
+      }, 880);
     };
 
     const triggerReveal = (el) => {
       if (el.classList.contains('revealed')) return;
+      const rawDelay = el.style.getPropertyValue('--reveal-delay') || '0ms';
+      const delayMs = parseInt(rawDelay, 10) || 0;
+
       el.classList.add('revealed');
       spawnRevealBeam(el);
-      decodeMatrixElement(el);
+      decodeMatrixElement(el, Math.min(delayMs, 200));
 
       // Pulse Matrix rain background on scroll reveal
       const now = performance.now();
-      if (this.vfx && typeof this.vfx.triggerScrollSurge === 'function' && now - lastSurgeAt > 260) {
+      if (this.vfx && typeof this.vfx.triggerScrollSurge === 'function' && now - lastSurgeAt > 240) {
         lastSurgeAt = now;
         const rect = el.getBoundingClientRect();
         const cx = Math.max(80, Math.min(window.innerWidth - 80, rect.left + rect.width / 2));
         const cy = Math.max(80, Math.min(window.innerHeight - 80, rect.top + Math.min(rect.height / 2, 120)));
         this.vfx.triggerScrollSurge(cx, cy);
       }
+    };
+
+    const checkVisibleElements = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach(el => {
+        if (el.classList.contains('revealed')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.96 && rect.bottom > 0) {
+          triggerReveal(el);
+        }
+      });
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -1661,9 +1709,14 @@ class OmnitrixPortfolio {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
     revealEls.forEach(el => observer.observe(el));
+
+    // Guarantee initial landing viewport & fast scroll fallback never leave elements hidden
+    requestAnimationFrame(checkVisibleElements);
+    window.addEventListener('load', checkVisibleElements);
+    window.addEventListener('scroll', checkVisibleElements, { passive: true });
   }
 
   // --- Telemetry Numbers / Stats Counter ---

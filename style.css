@@ -839,8 +839,8 @@ section {
   transform: scale(1.16);
   transform-origin: 53% 18%;
   display: block;
-  mask-image: linear-gradient(to bottom, black 75%, transparent 98%);
-  -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 98%);
+  mask-image: linear-gradient(to bottom, black 58%, transparent 94%);
+  -webkit-mask-image: linear-gradient(to bottom, black 58%, transparent 94%);
   filter: contrast(106%) brightness(98%) drop-shadow(0 0 24px rgba(0, 255, 102, 0.22));
   transition: transform 0.4s ease;
 }
@@ -3159,38 +3159,36 @@ footer {
    ========================================================================== */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(-22px) scale(0.985);
-  clip-path: inset(0 0 100% 0);
-  filter: brightness(1.8) saturate(1.5) blur(3px);
+  transform: translateY(-16px);
   will-change: opacity, transform, clip-path, filter;
 }
 
 .reveal-on-scroll.revealed {
-  animation: matrixCascadeReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
+  animation: matrixCascadeReveal 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
 }
 
 @keyframes matrixCascadeReveal {
   0% {
     opacity: 0;
-    transform: translateY(-22px) scale(0.985);
+    transform: translateY(-18px);
     clip-path: inset(0 0 100% 0);
-    filter: brightness(2.2) saturate(1.7) blur(4px);
+    filter: brightness(2.1) saturate(1.7) blur(3px);
   }
   40% {
-    opacity: 0.92;
-    transform: translateY(3px) scale(1);
-    clip-path: inset(0 0 22% 0);
-    filter: brightness(1.35) drop-shadow(0 0 16px rgba(0, 255, 102, 0.45)) blur(1px);
+    opacity: 0.95;
+    transform: translateY(2px);
+    clip-path: inset(0 0 18% 0);
+    filter: brightness(1.3) drop-shadow(0 0 14px rgba(0, 255, 102, 0.45)) blur(0.8px);
   }
-  80% {
+  85% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
     clip-path: inset(0 0 0% 0);
-    filter: brightness(1.08) drop-shadow(0 0 8px rgba(0, 255, 102, 0.18)) blur(0);
+    filter: brightness(1.06) blur(0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
     clip-path: none;
     filter: none;
   }
