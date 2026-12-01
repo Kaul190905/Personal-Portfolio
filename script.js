@@ -19,6 +19,7 @@ class OmnitrixAudioEngine {
   constructor() {
     this.ctx = null;
     this.noiseBuffer = null;
+    this.lastPlayMs = 0;
     this.enabled = localStorage.getItem('omnitrix_audio_enabled') !== 'false';
   }
 
@@ -53,27 +54,28 @@ class OmnitrixAudioEngine {
     return this.enabled;
   }
 
-  // Classic Omnitrix Bezel Turn / Hologram Selection Sound (Mechanical Ratchet + FM Sci-Fi Bleep)
+  // Classic 2005 Ben 10 Omnitrix Bezel Turn / Selector Click (Mechanical Ratchet + Crisp Dual-Tone Watch Chirp)
   playDialClick() {
     if (!this.enabled) return;
     try {
       this.init();
       if (!this.ctx) return;
+      this.lastPlayMs = performance.now();
       const t = this.ctx.currentTime;
 
-      // 1. Crisp metallic mechanical detent click
+      // 1. Classic mechanical gear-tooth detent snap
       if (this.noiseBuffer) {
         const noise = this.ctx.createBufferSource();
         noise.buffer = this.noiseBuffer;
         const hp = this.ctx.createBiquadFilter();
         hp.type = 'bandpass';
-        hp.frequency.setValueAtTime(2800, t);
-        hp.frequency.exponentialRampToValueAtTime(1100, t + 0.025);
-        hp.Q.setValueAtTime(3.2, t);
+        hp.frequency.setValueAtTime(2600, t);
+        hp.frequency.exponentialRampToValueAtTime(1150, t + 0.024);
+        hp.Q.setValueAtTime(3.4, t);
 
         const nGain = this.ctx.createGain();
-        nGain.gain.setValueAtTime(0.16, t);
-        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+        nGain.gain.setValueAtTime(0.18, t);
+        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.026);
 
         noise.connect(hp);
         hp.connect(nGain);
@@ -82,35 +84,44 @@ class OmnitrixAudioEngine {
         noise.stop(t + 0.03);
       }
 
-      // 2. Signature Omnitrix dial-turn FM chirp (classic metallic digital bleep)
-      const carrier = this.ctx.createOscillator();
-      const mod = this.ctx.createOscillator();
-      const modGain = this.ctx.createGain();
-      const outGain = this.ctx.createGain();
+      // 2. Classic Ben 10 OS Omnitrix selector chirp (filtered square-sine + crystal harmonic)
+      const sq = this.ctx.createOscillator();
+      const sqFilter = this.ctx.createBiquadFilter();
+      const sqGain = this.ctx.createGain();
 
-      carrier.type = 'sine';
-      carrier.frequency.setValueAtTime(1120, t + 0.008);
-      carrier.frequency.exponentialRampToValueAtTime(1720, t + 0.055);
-      carrier.frequency.exponentialRampToValueAtTime(1340, t + 0.095);
+      sq.type = 'square';
+      sq.frequency.setValueAtTime(980, t + 0.006);
+      sq.frequency.exponentialRampToValueAtTime(1480, t + 0.042);
+      sq.frequency.exponentialRampToValueAtTime(1180, t + 0.092);
 
-      mod.type = 'triangle';
-      mod.frequency.setValueAtTime(480, t + 0.008);
-      modGain.gain.setValueAtTime(320, t + 0.008);
-      modGain.gain.exponentialRampToValueAtTime(18, t + 0.09);
+      sqFilter.type = 'bandpass';
+      sqFilter.frequency.setValueAtTime(1650, t);
+      sqFilter.Q.setValueAtTime(2.6, t);
 
-      outGain.gain.setValueAtTime(0.001, t);
-      outGain.gain.linearRampToValueAtTime(0.18, t + 0.018);
-      outGain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+      sqGain.gain.setValueAtTime(0.001, t);
+      sqGain.gain.linearRampToValueAtTime(0.14, t + 0.015);
+      sqGain.gain.exponentialRampToValueAtTime(0.001, t + 0.105);
 
-      mod.connect(modGain);
-      modGain.connect(carrier.frequency);
-      carrier.connect(outGain);
-      outGain.connect(this.ctx.destination);
+      sq.connect(sqFilter);
+      sqFilter.connect(sqGain);
+      sqGain.connect(this.ctx.destination);
+      sq.start(t + 0.006);
+      sq.stop(t + 0.115);
 
-      mod.start(t);
-      carrier.start(t);
-      mod.stop(t + 0.12);
-      carrier.stop(t + 0.12);
+      // Pure crystal overtone ring
+      const chime = this.ctx.createOscillator();
+      const cGain = this.ctx.createGain();
+      chime.type = 'sine';
+      chime.frequency.setValueAtTime(2180, t + 0.01);
+      chime.frequency.exponentialRampToValueAtTime(2560, t + 0.055);
+      cGain.gain.setValueAtTime(0.001, t + 0.01);
+      cGain.gain.linearRampToValueAtTime(0.08, t + 0.02);
+      cGain.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
+
+      chime.connect(cGain);
+      cGain.connect(this.ctx.destination);
+      chime.start(t + 0.01);
+      chime.stop(t + 0.105);
     } catch (e) {
       // AudioContext blocked prior to user interaction
     }
@@ -122,6 +133,7 @@ class OmnitrixAudioEngine {
     try {
       this.init();
       if (!this.ctx) return;
+      this.lastPlayMs = performance.now();
       const t = this.ctx.currentTime;
 
       // 1. Pneumatic spring-latch release hiss
@@ -180,6 +192,7 @@ class OmnitrixAudioEngine {
     try {
       this.init();
       if (!this.ctx) return;
+      this.lastPlayMs = performance.now();
       const t = this.ctx.currentTime;
 
       // 1. Heavy mechanical watch slam impact + sub drop
@@ -271,6 +284,7 @@ class OmnitrixAudioEngine {
     try {
       this.init();
       if (!this.ctx) return;
+      this.lastPlayMs = performance.now();
       const t = this.ctx.currentTime;
       const notes = [660, 880, 1320];
 
@@ -578,11 +592,23 @@ class OmnitrixPortfolio {
     if (logoLink) logoLink.addEventListener('click', () => this.audio.playPopup());
     if (holoDialBase) holoDialBase.addEventListener('click', () => this.audio.playPopup());
 
-    // Dial click on navigation and filter clicks
-    document.querySelectorAll('nav a, .filter-btn, .mobile-nav a').forEach(el => {
-      el.addEventListener('click', () => {
-        this.audio.playDialClick();
-      });
+    // Global Classic Ben 10 Omnitrix sound for all clicks across the portfolio
+    document.addEventListener('click', (e) => {
+      if (!this.audio.enabled) return;
+      const target = e.target;
+      if (!target || typeof target.closest !== 'function') return;
+
+      // Skip if handled by dedicated Omnitrix toggle, activation, or pop-up handlers
+      if (target.closest('#audioToggle, #dockAudioBtn, #omniWatchHousing, .btn-primary, .nav-resume-btn, .btn-view-work, header .logo, #hologramDialBase')) {
+        return;
+      }
+
+      // Avoid double-triggering if a widget handler already fired within this click bubble
+      if (performance.now() - this.audio.lastPlayMs < 45) {
+        return;
+      }
+
+      this.audio.playDialClick();
     });
   }
 
